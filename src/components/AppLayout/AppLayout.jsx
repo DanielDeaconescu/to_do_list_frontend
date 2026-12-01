@@ -5,13 +5,19 @@ import styled from "styled-components";
 
 const StyledAppLayout = styled.div`
   display: grid;
-  grid-template-rows: 1fr 8fr 1fr;
+  grid-template-rows: 0.5fr 8fr 0.5fr;
   height: 100dvh;
   width: 100%;
 `;
 
 const StyledMain = styled.main`
   overflow: auto;
+  background-image: linear-gradient(
+    to bottom,
+    rgb(196, 217, 242) 0%,
+    rgb(138, 186, 250) 50%,
+    rgb(67, 162, 245) 100%
+  );
 `;
 
 function AppLayout() {

@@ -6,14 +6,15 @@ const StyledPagination = styled.div`
   justify-content: center;
   align-items: center;
   gap: 0.25rem;
-  margin-top: 1rem;
+  margin-top: auto;
+  padding-bottom: 0.75rem;
 `;
 
 const StyledButton = styled.button`
   display: flex;
   border: none;
   background-color: ${(props) =>
-    props.$active ? "rgba(44, 116, 179, 1)" : "rgba(44, 116, 179, 0.65)"};
+    props.$active ? "rgb(29, 79, 122)" : "rgb(50, 112, 167)"};
   border-radius: 0.25rem;
   color: white;
 `;
@@ -23,9 +24,11 @@ function getPages(current, last) {
   return [...pages].filter((p) => p >= 1 && p <= last).sort((a, b) => a - b);
 }
 
-function Pagination({ onPageChange, lastPage, currentPage }) {
+function Pagination({ onPageChange, lastPage, currentPage, setPageNum }) {
   if (!lastPage || lastPage <= 1) return null;
+
   const pages = getPages(currentPage, lastPage);
+
   return (
     <StyledPagination>
       {pages.map((p, i) => (
@@ -33,7 +36,10 @@ function Pagination({ onPageChange, lastPage, currentPage }) {
           {i > 0 && p - pages[i - 1] > 1 && <span>...</span>}
           <StyledButton
             $active={p === currentPage}
-            onClick={() => onPageChange(p)}
+            onClick={() => {
+              onPageChange(p);
+              setPageNum(p);
+            }}
           >
             {p}
           </StyledButton>

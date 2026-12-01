@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { getCsrfToken } from "../../helpers/getCsrfToken";
+
 import TagsInput from "./TagsInput";
+import FormRow from "../FormRow";
 
 const StyledForm = styled.form`
   display: flex;
@@ -24,15 +26,18 @@ function EditForm({ onCloseModal, fetchTasks, editTask }) {
   const [taskId, setTaskId] = useState("");
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
+  const [category, setCategory] = useState("");
   const [dueDate, setDueDate] = useState({ dueDay: "", dueHour: "" });
   const [priority, setPriority] = useState("");
   const [tags, setTags] = useState([]);
-  const [csrfToken, setCsrfToken] = useState("");
+  
 
   useEffect(() => {
     if (!editTask) return;
     setTaskId(editTask?._id);
     setName(editTask?.name);
+    setDescription(editTask?.description);
+    setCategory(editTask?.category);
     setDueDate({
       dueDay: editTask?.dueDate.dueDay,
       dueHour: editTask?.dueDate.dueHour,
@@ -41,33 +46,35 @@ function EditForm({ onCloseModal, fetchTasks, editTask }) {
     setTags(editTask?.tags);
   }, [editTask]);
 
-  useEffect(() => {
-    getCsrfToken().then((token) => setCsrfToken(token));
-  }, []);
-
   async function handleSubmit(e) {
     e.preventDefault();
+
     const task = {
       taskId,
       name,
       description,
+      category,
       dueDate,
       priority,
       tags,
-      _csrf: csrfToken,
     };
-
+    
     const endpoint = editTask ? `${API_URL}/edit-task` : `${API_URL}/add-task`;
-
+    
     try {
+      const csrfToken = await getCsrfToken();
+
       const result = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken },
         credentials: "include",
         body: JSON.stringify(task),
       });
+      if (!result.ok) {
+        const errorData = await result.json();
+        throw new Error(errorData.message || "Something went wrong!");
+      }
 
-      if (!result.ok) throw new Error("Error updating task!");
       onCloseModal();
       await fetchTasks();
     } catch (err) {
@@ -77,10 +84,7 @@ function EditForm({ onCloseModal, fetchTasks, editTask }) {
 
   return (
     <StyledForm onSubmit={(e) => handleSubmit(e)}>
-      <div className="mb-3">
-        <label htmlFor="name" className="form-label">
-          Task name
-        </label>
+      <FormRow label="Task name">
         <input
           type="text"
           name="name"
@@ -88,28 +92,38 @@ function EditForm({ onCloseModal, fetchTasks, editTask }) {
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-      </div>
+      </FormRow>
 
-      <div className="mb-3">
-        <label htmlFor="description" className="form-label">
-          Description
-        </label>
-        <input
+      <FormRow label="Description">
+        <textarea
           type="text"
           name="description"
           className="form-control"
           value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-      </div>
+          onChange={(e) => setDescription(e.target.value)}>
+        </textarea>
+      </FormRow>
 
-      <div className="mb-3">
-        <label htmlFor="dueDate" className="form-label">
-          Due date
-        </label>
-
-        <div>
-          <label htmlFor="dueDay">Day</label>
+      <FormRow label="Category">
+        <select
+          name="category"
+          id="category"
+          className="form-select"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+        >
+          <option value="" disabled selected>Choose Category</option>
+          <option value="work">
+            Work
+          </option>
+          <option value="personal">Personal</option>
+          <option value="shopping">Shopping</option>
+          <option value="health">Health</option>
+          <option value="finance">Finance</option>
+        </select>
+      </FormRow>
+        
+      <FormRow label="Due day">
           <input
             type="date"
             name="dueDay"
@@ -119,10 +133,9 @@ function EditForm({ onCloseModal, fetchTasks, editTask }) {
               setDueDate((prev) => ({ ...prev, dueDay: e.target.value }))
             }
           />
-        </div>
-        <div>
-          <label htmlFor="dueHour">Hour</label>
-          <input
+      </FormRow>
+      <FormRow label="Due hour">
+        <input
             type="time"
             name="dueHour"
             className="form-control"
@@ -131,8 +144,7 @@ function EditForm({ onCloseModal, fetchTasks, editTask }) {
               setDueDate((prev) => ({ ...prev, dueHour: e.target.value }))
             }
           />
-        </div>
-      </div>
+      </FormRow>  
       {/* Tags */}
       <TagsInput
         tags={tags}
@@ -140,10 +152,7 @@ function EditForm({ onCloseModal, fetchTasks, editTask }) {
         editTask={editTask ? editTask : null}
       />
 
-      <div className="mb-3">
-        <label htmlFor="priority" className="form-label">
-          Priority
-        </label>
+      <FormRow label="Priority">
         <select
           name="priority"
           id="priority"
@@ -151,14 +160,14 @@ function EditForm({ onCloseModal, fetchTasks, editTask }) {
           value={priority}
           onChange={(e) => setPriority(e.target.value)}
         >
-          <option default value="low">
+          <option value="" disabled selected>Choose Priority</option>
+          <option value="low">
             Low
           </option>
           <option value="medium">Medium</option>
           <option value="high">High</option>
         </select>
-      </div>
-      <input type="hidden" name="_csrf" value={csrfToken} />
+      </FormRow>
       <input type="hidden" name="taskId" value={taskId} />
 
       <EditButton>{editTask ? "Edit task" : "Add task"}</EditButton>

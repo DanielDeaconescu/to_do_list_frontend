@@ -7,6 +7,8 @@ import SignupPage from "./pages/SignupPage";
 import ResetPassword from "./pages/ResetPassword";
 import NewPassword from "./pages/NewPassword";
 import MainPage from "./pages/MainPage";
+import MyInfo from "./pages/MyInfo";
+import MyProgress from "./pages/MyProgress";
 
 // color pallete:
 // darker blue: rgb(10, 38, 71)
@@ -21,14 +23,24 @@ function App() {
         <Routes>
           <Route element={<AppLayout />}>
             {/* Public pages */}
-            <Route path="/login" element={<LoginPage />} />
+            <Route path="/login" default element={<LoginPage />} />
             <Route path="/signup" element={<SignupPage />} />
             <Route path="/reset" element={<ResetPassword />} />
             <Route path="/reset/:token" element={<NewPassword />} />
+            
+            <Route element={<ProtectedRoutes />}>
+              <Route path="/progress" element={<MyProgress />} />
+            </Route>
+
+            <Route element={<ProtectedRoutes />}>
+              <Route path="/me" element={<MyInfo />} />
+            </Route>
 
             <Route element={<ProtectedRoutes />}>
               <Route path="/" element={<MainPage />} />
             </Route>
+
+            
           </Route>
         </Routes>
       </AuthProvider>

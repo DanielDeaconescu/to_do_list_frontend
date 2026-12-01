@@ -18,10 +18,20 @@ const Window = styled.div`
   background-color: #fff;
   padding: 2rem;
   border-radius: 0.5rem;
+  min-width: 275px;
   width: 35%;
-  max-height: 500px;
+  
   overflow: auto;
   position: relative;
+  
+  @media (max-width: 576px) {
+    max-height: 500px;
+  }
+
+  @media (max-height: 576px) {
+    max-height: 500px;
+  }
+
 `;
 
 const CloseBtnContainer = styled.div`

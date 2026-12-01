@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { getCsrfToken } from "../../../../helpers/getCsrfToken";
+import { useCsrf } from "../../../../contexts/CsrfContext";
 
 const StyledForm = styled.form``;
 
@@ -20,11 +21,8 @@ const CancelButton = styled.button`
 
 function DeleteForm({ onCloseModal, taskId, fetchTasks }) {
   const API_URL = import.meta.env.VITE_APP_URL;
-  const [csrfToken, setCsrfToken] = useState();
-
-  useEffect(() => {
-    getCsrfToken().then((token) => setCsrfToken(token));
-  }, []);
+  
+  const csrfToken = useCsrf();
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -37,8 +35,10 @@ function DeleteForm({ onCloseModal, taskId, fetchTasks }) {
           taskId ? { taskId: taskId, _csrf: csrfToken } : {},
         ),
       });
-      if (!result.ok) throw new Error("Failed to delete task!");
-      console.log("this ran");
+      if (!result.ok) {
+        const errorData = await result.json();
+        throw new Error(errorData.message || "Something went wrong!");
+      }
       await fetchTasks();
       onCloseModal();
     } catch (err) {

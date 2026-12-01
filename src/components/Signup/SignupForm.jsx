@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
+import { getCsrfToken } from "../../helpers/getCsrfToken";
 
 const StyledForm = styled.form`
   display: flex;
@@ -10,40 +11,47 @@ const StyledForm = styled.form`
   color: #fff;
 `;
 
-const Error = styled.div`
+const ErrorText = styled.div`
   font-weight: 500;
   color: red;
   margin-top: 0.25rem;
 `;
 
+const StyledButton = styled.button`
+  background-color: rgb(0, 0, 0);
+  border: none;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  color: #fff;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: rgb(2, 34, 61);
+  }
+`;
+
 function SignupForm() {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [csrfToken, setCsrfToken] = useState();
   const [validationError, setValidationError] = useState("");
+  
   const API_URL = import.meta.env.VITE_APP_URL;
 
   const navigate = useNavigate();
-
-  useEffect(() => {
-    async function getCsrfToken() {
-      const result = await fetch(`${API_URL}/csrf`, { credentials: "include" });
-      const data = await result.json();
-      setCsrfToken(data.csrfToken);
-    }
-    getCsrfToken();
-  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
+      const csrfToken = await getCsrfToken();
       const result = await fetch(`${API_URL}/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
         body: JSON.stringify({
+          name,
           email,
           password,
           confirmPassword,
@@ -53,20 +61,31 @@ function SignupForm() {
 
       const data = await result.json();
       setValidationError(data.errors);
-      console.log(validationError);
 
       if (!result.ok) throw new Error(data.message || "Signup failed!");
-
-      // navigate to /login
       navigate("/login");
     } catch (error) {
-      // clearPasswords();
       console.log(error);
     }
   };
 
   return (
     <StyledForm onSubmit={(e) => handleSubmit(e)} noValidate>
+      <div className="mb-3">
+        <label htmlFor="name" className="form-label">
+          Name
+        </label>
+        <input
+          type="text"
+          name="name"
+          className="form-control"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
+        />
+        {validationError && <ErrorText>{validationError.email?.msg}</ErrorText>}
+      </div>
+
       <div className="mb-3">
         <label htmlFor="email" className="form-label">
           Email
@@ -79,7 +98,7 @@ function SignupForm() {
           onChange={(e) => setEmail(e.target.value)}
           required
         />
-        {validationError && <Error>{validationError.email?.msg}</Error>}
+        {validationError && <ErrorText>{validationError.email?.msg}</ErrorText>}
       </div>
       <div className="mb-3">
         <label htmlFor="password" className="form-label">
@@ -93,7 +112,9 @@ function SignupForm() {
           onChange={(e) => setPassword(e.target.value)}
           required
         />
-        {validationError && <Error>{validationError.password?.msg}</Error>}
+        {validationError && (
+          <ErrorText>{validationError.password?.msg}</ErrorText>
+        )}
       </div>
       <div className="mb-3">
         <label htmlFor="passwordConfirm" className="form-label">
@@ -107,13 +128,10 @@ function SignupForm() {
           onChange={(e) => setConfirmPassword(e.target.value)}
         />
         {validationError && (
-          <Error>{validationError.confirmPassword?.msg}</Error>
+          <ErrorText>{validationError.confirmPassword?.msg}</ErrorText>
         )}
       </div>
-      <input type="hidden" name="_csrf" value={csrfToken} />
-      <button className="btn btn-primary" type="submit">
-        Sign Up
-      </button>
+      <StyledButton type="submit">Sign Up</StyledButton>
     </StyledForm>
   );
 }

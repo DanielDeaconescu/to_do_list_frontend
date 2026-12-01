@@ -1,10 +1,12 @@
-import { useEffect } from "react";
 import { useState } from "react";
-import { getCsrfToken } from "../../helpers/getCsrfToken";
 import { useAuth } from "../../contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import ResetPasswordButton from "./ResetPasswordButton";
+import {useEffect} from 'react';
+import FormRow from "../FormRow";
+import { Link } from "react-router-dom";
+import Signup from "./Signup";
 
 const StyledForm = styled.form`
   display: flex;
@@ -14,87 +16,78 @@ const StyledForm = styled.form`
   color: #fff;
 `;
 
-const Error = styled.div`
+const ErrorText = styled.div`
   font-weight: 500;
-  color: red;
+  color: rgb(255, 83, 83);
   margin-top: 0.25rem;
 `;
 
+const StyledButton = styled.button`
+  background-color: rgb(0, 0, 0);
+  border: none;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  color: #fff;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: rgb(2, 34, 61);
+  }
+`;
+
 function LoginForm() {
+  const API_URL = import.meta.env.VITE_APP_URL;
+
+  const { login, error, validationError } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [csrfToken, setCsrfToken] = useState("");
-  const [error, setError] = useState("");
-  const [validationError, setValidationError] = useState("");
+  const navigate = useNavigate();
+
 
   useEffect(() => {
-    getCsrfToken().then((token) => setCsrfToken(token));
-  }, []);
+    async function getStatus() {
+      await fetch(`${API_URL}/status`);
+    }
 
-  const API_URL = import.meta.env.VITE_APP_URL;
-  const { login } = useAuth();
-
-  const navigate = useNavigate();
+    getStatus();
+  }, [API_URL]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const result = await fetch(`${API_URL}/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ email, password, _csrf: csrfToken }),
-      });
-      const data = await result.json();
-      setError(data.errors ? data.errors : "");
-      setValidationError(data.errorsV ? data.errorsV : "");
-
-      if (!result.ok) throw new Error(data.message || "Login failed!");
-      login();
+      await login({ email: email, password: password });
       navigate("/");
-    } catch (error) {
-      console.log(error);
+    } catch (err) {
+      console.log(err);
     }
   };
 
   return (
     <StyledForm onSubmit={(e) => handleSubmit(e)} noValidate>
-      {error && <Error>{error}</Error>}
-
-      <div className="mb-3">
-        <label htmlFor="email" className="form-label">
-          Email
-        </label>
-        <input
-          type="email"
-          name="email"
-          className="form-control"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
+      {error && <ErrorText>{error}</ErrorText>}
+        <FormRow label="Email" error={validationError.email?.msg}>
+          <input
+            type="email"
+            name="email"
+            className="form-control"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+      </FormRow>
+      <FormRow label="Password" error={validationError.password?.msg}>
+          <input
+            type="password"
+            name="password"
+            className="form-control"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
         />
-        {validationError && <Error>{validationError.email?.msg}</Error>}
-      </div>
-      <div className="mb-3">
-        <label htmlFor="password" className="form-label">
-          Password
-        </label>
-        <input
-          type="password"
-          name="password"
-          className="form-control"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-        {validationError && <Error>{validationError.password?.msg}</Error>}
-      </div>
-      {/* <input type="hidden" name="_csrf" value={csrfToken} /> */}
-
-      <button type="submit" className="btn btn-primary">
-        Log In
-      </button>
+      </FormRow>
+      <StyledButton type="submit">Log In</StyledButton>
       <ResetPasswordButton />
+      <Signup />
     </StyledForm>
   );
 }

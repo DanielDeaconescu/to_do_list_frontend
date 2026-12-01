@@ -4,9 +4,10 @@ const StyledFooter = styled.footer`
   display: flex;
   justify-content: space-around;
   align-items: center;
-  background-color: rgb(10, 38, 71);
+  background-color: rgb(34, 79, 131);
   color: #fff;
-  padding: 1rem;
+  padding: 0.75rem;
+  font-size: 0.9rem;
 `;
 
 function Footer() {

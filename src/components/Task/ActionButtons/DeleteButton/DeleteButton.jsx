@@ -16,7 +16,6 @@ const StyledButton = styled.button`
 function DeleteButton({ task, fetchTasks }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const onCloseModal = () => setIsModalOpen(false);
-  console.log("task in DeleteButton: ", task);
   return (
     <>
       <StyledButton

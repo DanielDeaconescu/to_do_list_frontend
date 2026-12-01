@@ -1,8 +1,8 @@
-import { useEffect } from "react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
-import { getCsrfToken } from "../../helpers/getCsrfToken";
+import { useCsrf } from "../../contexts/CsrfContext";
+import FormRow from "../FormRow";
 
 const StyledForm = styled.form`
   display: flex;
@@ -12,15 +12,24 @@ const StyledForm = styled.form`
   color: #fff;
 `;
 
+const StyledButton = styled.button`
+  background-color: rgb(0, 0, 0);
+  border: none;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  color: #fff;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: rgb(2, 34, 61);
+  }
+`;
+
 function ResetPasswordForm() {
   const [email, setEmail] = useState("");
-
-  const [csrfToken, setCsrfToken] = useState("");
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    getCsrfToken().then((token) => setCsrfToken(token));
-  }, []);
+  const csrfToken = useCsrf();
 
   const API_URL = import.meta.env.VITE_APP_URL;
 
@@ -49,10 +58,7 @@ function ResetPasswordForm() {
   };
   return (
     <StyledForm onSubmit={(e) => handleSubmit(e)}>
-      <div className="mb-3">
-        <label htmlFor="email" className="form-label">
-          Email
-        </label>
+      <FormRow label="Email" error={error?.email?.msg}>
         <input
           type="email"
           name="email"
@@ -61,13 +67,10 @@ function ResetPasswordForm() {
           onChange={(e) => setEmail(e.target.value)}
           required
         />
-        {error && <div>{error.email.msg}</div>}
-      </div>
+      </FormRow>
       <input type="hidden" name="_csrf" value={csrfToken} />
 
-      <button className="btn btn-primary" type="submit">
-        Reset password
-      </button>
+      <StyledButton type="submit">Reset password</StyledButton>
     </StyledForm>
   );
 }

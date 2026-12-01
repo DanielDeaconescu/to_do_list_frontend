@@ -1,17 +1,18 @@
 import styled from "styled-components";
-import Logout from "../Logout/Logout";
 import { useAuth } from "../../contexts/AuthContext";
 import { Link } from "react-router-dom";
+import Avatar from "../Avatar/Avatar";
 
 const StyledUl = styled.ul`
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  padding: 1rem;
-  background-color: rgb(10, 38, 71);
+  padding: 0.75rem;
+  background-color: rgb(34, 79, 131);
   list-style: none;
   gap: 0.5rem;
   margin: 0;
+  font-size: 0.9rem;
 `;
 
 const StyledLink = styled(Link)`
@@ -20,25 +21,32 @@ const StyledLink = styled(Link)`
 `;
 
 function Navbar() {
-  const { isAuthenticated } = useAuth();
+  const { auth } = useAuth();
+
   return (
     <StyledUl>
-      {isAuthenticated && (
+    
+      {auth.isAuthenticated && (
         <li>
           <StyledLink to="/">Tasks</StyledLink>
         </li>
       )}
-      {!isAuthenticated && (
+
+      {auth.isAuthenticated && <li>
+          <StyledLink to="/progress">My Progress</StyledLink>
+        </li>}
+
+      {!auth.isAuthenticated && (
         <li>
           <StyledLink to="/login">Log in</StyledLink>
         </li>
       )}
-      <li>{isAuthenticated && <Logout />}</li>
-      {!isAuthenticated && (
+      {!auth.isAuthenticated && (
         <li>
           <StyledLink to="/signup">Sign up</StyledLink>
         </li>
       )}
+      {auth.isAuthenticated && <Avatar />}      
     </StyledUl>
   );
 }

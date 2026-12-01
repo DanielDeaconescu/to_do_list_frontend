@@ -3,17 +3,25 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import styled from "styled-components";
 import { getCsrfToken } from "../helpers/getCsrfToken";
+import { useCsrf } from "../contexts/CsrfContext";
+import FormRow from "../components/FormRow";
 
 const StyledLogin = styled.div`
   display: flex;
   justify-content: center;
   padding-top: 100px;
   height: 100%;
-  background-image: url("https://images.unsplash.com/photo-1654588831193-0285dab84d5a?q=80&w=1708&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+  display: flex;
+  justify-content: center;
+  padding-top: 100px;
+  height: 100%;
   position: relative;
+  background-image: linear-gradient(
+    to top,
+    rgb(10, 38, 71) 0%,
+    rgb(32, 82, 149) 50%,
+    rgb(44, 116, 179) 100%
+  );
 
   &::after {
     content: "";
@@ -22,7 +30,7 @@ const StyledLogin = styled.div`
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.75);
+    background-color: rgba(0, 0, 0, 0.2);
     z-index: 1;
   }
 `;
@@ -43,15 +51,28 @@ const StyledForm = styled.form`
   color: #fff;
 `;
 
+const StyledButton = styled.button`
+  background-color: rgb(0, 0, 0);
+  border: none;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  color: #fff;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: rgb(2, 34, 61);
+  }
+`;
+
 function NewPassword() {
   const [password, setPassword] = useState("");
-  const [csrfToken, setCsrfToken] = useState("");
   const [error, setError] = useState("");
   const [statusLink, setStatusLink] = useState("checking");
   const API_URL = import.meta.env.VITE_APP_URL;
   const navigate = useNavigate();
   const { token } = useParams();
-  console.log(token);
+
+  const csrfToken = useCsrf();
 
   useEffect(() => {
     async function getLinkValidation() {
@@ -59,18 +80,24 @@ function NewPassword() {
         const result = await fetch(`${API_URL}/reset/${token}`, {
           credentials: "include",
         });
-        setStatusLink(result.ok ? "valid" : "invalid");
-      } catch (error) {
-        setStatusLink("invalid");
+
+        if (!result.ok) {
+          const errorData = await result.json();
+          throw new Error(errorData.message || "Something went wrong!");
+        }
+        
+        const data = await result.json();
+        setStatusLink(data.valid ? "valid" : "invalid");
+        
+      } catch (err) {
+        console.log(err);
       }
     }
 
     getLinkValidation();
   }, [token]);
 
-  useEffect(() => {
-    getCsrfToken().then((token) => setCsrfToken(token));
-  }, []);
+  
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -82,7 +109,7 @@ function NewPassword() {
         body: JSON.stringify({ password, token, _csrf: csrfToken }),
       });
       const data = await result.json();
-      setError(data.error ? data.error : "");
+      setError(data.errors ? data.errors.password.msg : "");
 
       if (!result.ok) throw new Error(data.message || "Password reset failed!");
 
@@ -93,6 +120,7 @@ function NewPassword() {
   };
 
   if (statusLink === "checking") return <div>Checking link...</div>;
+
   if (statusLink === "invalid")
     return (
       <StyledLogin>
@@ -103,11 +131,7 @@ function NewPassword() {
   return (
     <StyledLogin>
       <StyledForm onSubmit={(e) => handleSubmit(e)}>
-        {error && <div>{error}</div>}
-        <div className="mb-3">
-          <label htmlFor="password" className="form-label">
-            New Password
-          </label>
+        <FormRow label="New Password test" error={error}>
           <input
             type="password"
             name="password"
@@ -116,12 +140,10 @@ function NewPassword() {
             onChange={(e) => setPassword(e.target.value)}
             required
           />
-        </div>
+      </FormRow>
         <input type="hidden" name="_csrf" value={csrfToken} />
 
-        <button type="submit" className="btn btn-primary">
-          Reset password
-        </button>
+        <StyledButton type="submit">Reset password</StyledButton>
       </StyledForm>
     </StyledLogin>
   );

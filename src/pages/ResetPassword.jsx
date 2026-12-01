@@ -1,17 +1,19 @@
 import styled from "styled-components";
-import Form from "../components/ResetPassword/ResetPasswordForm";
 import ResetPasswordForm from "../components/ResetPassword/ResetPasswordForm";
 
 const StyledResetPassword = styled.div`
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   padding-top: 100px;
   height: 100%;
-  background-image: url("https://images.unsplash.com/photo-1768839720936-87ce3adf2d08?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
   position: relative;
+  background-image: linear-gradient(
+    to top,
+    rgb(10, 38, 71) 0%,
+    rgb(32, 82, 149) 50%,
+    rgb(44, 116, 179) 100%
+  );
 
   &::after {
     content: "";
@@ -20,14 +22,21 @@ const StyledResetPassword = styled.div`
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.75);
+    background-color: rgba(0, 0, 0, 0.2);
     z-index: 1;
   }
+`;
+
+const Message = styled.h4`
+  color: #fff;
+  width: 350px;
+  text-align: center;
 `;
 
 function ResetPassword() {
   return (
     <StyledResetPassword>
+      <Message>We will send you an email with a link to reset your password.</Message>
       <ResetPasswordForm />
     </StyledResetPassword>
   );

@@ -3,6 +3,7 @@ import { getCsrfToken } from "../../../../helpers/getCsrfToken";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleCheck } from "@fortawesome/free-solid-svg-icons";
+import { useCsrf } from "../../../../contexts/CsrfContext";
 
 const StyledButton = styled.button`
   border: none;
@@ -13,13 +14,11 @@ const StyledButton = styled.button`
 `;
 
 function MarkCompletedButton({ taskId, fetchTasks }) {
-  const [csrfToken, setCsrfToken] = useState(null);
+  
   const API_URL = import.meta.env.VITE_APP_URL;
-  const [completed, setCompleted] = useState(false);
+  const [, setCompleted] = useState(false);
 
-  useEffect(() => {
-    getCsrfToken().then((token) => setCsrfToken(token));
-  }, []);
+  const csrfToken = useCsrf();
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -30,7 +29,10 @@ function MarkCompletedButton({ taskId, fetchTasks }) {
         credentials: "include",
         body: JSON.stringify({ taskId, _csrf: csrfToken }),
       });
-      if (!res.ok) throw new Error("Failed to mark task completed!");
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData.message || "Something went wrong!");
+      }
 
       await res.json();
       setCompleted((t) => !t);

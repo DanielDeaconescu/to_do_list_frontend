@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 
+const Label = styled.label`
+    font-weight: 500;
+`;
+
 const StyledTagsInput = styled.div`
   display: flex;
   flex-direction: column;
@@ -58,9 +62,9 @@ function TagsInput({ editTask, tags, setTags }) {
 
   return (
     <StyledTagsInput className="mb-3">
-      <label htmlFor="tags" className="form-label">
+      <Label htmlFor="tags">
         Tags
-      </label>
+      </Label>
 
       <input
         type="text"

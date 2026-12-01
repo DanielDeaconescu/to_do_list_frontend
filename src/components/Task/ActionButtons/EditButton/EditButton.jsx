@@ -25,7 +25,11 @@ function EditButton({ task, fetchTasks }) {
       const res = await fetch(`${API_URL}/edit-task/${task._id}`, {
         credentials: "include",
       });
-      if (!res.ok) throw new Error("Could not get that task!");
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData.message || "Something went wrong!");
+      }
+
       const data = await res.json();
       setEditTask(data);
     } catch (err) {
@@ -37,7 +41,6 @@ function EditButton({ task, fetchTasks }) {
     <>
       <StyledButton
         onClick={() => {
-          console.log(task._id);
           getTask();
           setIsModalOpen(true);
         }}

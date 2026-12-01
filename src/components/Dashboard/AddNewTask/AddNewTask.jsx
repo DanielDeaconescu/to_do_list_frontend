@@ -3,14 +3,23 @@ import styled from "styled-components";
 import Modal from "../../Modal";
 
 import EditForm from "../../Form/EditForm";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPlus } from "@fortawesome/free-solid-svg-icons";
+
+const StyledAddNewTask = styled.div``;
 
 const StyledButton = styled.button`
+  background-color: rgb(20, 66, 114);
   border: none;
-  background-color: rgb(32, 82, 149);
+  padding: 0.5rem;
+  border-radius: 0.25rem;
   color: #fff;
-  padding: 0.6rem;
-  border-radius: 0.5rem;
-  margin-bottom: 0.5rem;
+  transition: all 0.3s ease;
+  margin-bottom: 1rem;
+
+  &:hover {
+    background-color: rgb(15, 50, 87);
+  }
 `;
 
 function AddNewTask({ fetchTasks }) {
@@ -19,14 +28,15 @@ function AddNewTask({ fetchTasks }) {
   const onCloseModal = () => setIsModalOpen(false);
 
   return (
-    <div>
+    <StyledAddNewTask>
       <StyledButton onClick={() => setIsModalOpen(true)}>
+        <FontAwesomeIcon icon={faPlus} />
         Add new task
       </StyledButton>
       <Modal isModalOpen={isModalOpen} onCloseModal={onCloseModal}>
         <EditForm onCloseModal={onCloseModal} fetchTasks={fetchTasks} />
       </Modal>
-    </div>
+    </StyledAddNewTask>
   );
 }
 

@@ -6,6 +6,8 @@ import MarkCompletedButton from "./MarkCompletedButton/MarkCompleted";
 const StyledActionButtons = styled.div`
   display: flex;
   gap: 0.25rem;
+  margin-left: auto;
+  margin-bottom: auto;
 `;
 
 function ActionButtons({ task, setIsModalOpen, fetchTasks }) {
