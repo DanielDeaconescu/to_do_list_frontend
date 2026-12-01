@@ -41,7 +41,7 @@ export function AuthProvider({ children }) {
     })
       .then((res) => res.json())
       .then((data) => {
-        setAuth({isAuthenticated: data.isAuthenticated, user: data.user});
+        setAuth({ isAuthenticated: data.isAuthenticated, user: data.user });
       })
       .catch((err) => console.log(err))
       .finally(() => {

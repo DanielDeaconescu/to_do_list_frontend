@@ -2,6 +2,7 @@ import styled from "styled-components";
 import { useAuth } from "../../contexts/AuthContext";
 import { Link } from "react-router-dom";
 import Avatar from "../Avatar/Avatar";
+import Spinner from "../Spinner/Spinner";
 
 const StyledUl = styled.ul`
   display: flex;
@@ -21,7 +22,13 @@ const StyledLink = styled(Link)`
 `;
 
 function Navbar() {
-  const { auth } = useAuth();
+  const { auth, loading } = useAuth();
+
+  if (loading) {
+    return <StyledUl>
+      <Spinner />
+    </StyledUl>
+  }
 
   return (
     <StyledUl>
