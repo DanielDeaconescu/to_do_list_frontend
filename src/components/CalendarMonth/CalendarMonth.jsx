@@ -4,12 +4,12 @@ import { getWeekDay } from "../../helpers/getWeekDay";
 import TooltipArrow from "./TooltipArrow";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheckCircle } from "@fortawesome/free-solid-svg-icons";
-import { useRef } from "react";
 import { useClickOutside } from "../../hooks/useClickOutside";
+import {bucharestTimeFormat} from '../../helpers/bucharestTimeFormat';
 
 
 const OuterCalendarMonth = styled.div`
-
+    /* border: 2px solid lime; */
 `;
 
 const StyledCalendarMonth = styled.div`
@@ -34,10 +34,18 @@ const CalendarDay = styled.div`
     font-size: 0.8rem;
     transition: all 0.3s ease;
     cursor: default;
+    position: relative;
+`;
+
+const CheckIcon = styled.div`
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: #76C457;
 `;
 
 const Tooltip = styled.div`
-    background-color: lightgrey;
+    background-color: #BFC9D1;
     position: absolute;
     top: 125%;
     right: -150%;
@@ -60,11 +68,23 @@ const TooltipTitle = styled.p`
     margin: 0;
 `;
 
-const TooltipListItem = styled.li`
-    font-size: 0.75rem;
+const Day = styled.span`
+    text-decoration: underline;
 `;
 
-const ToolItem = styled.div`
+const TooltipListItem = styled.li`
+    font-size: 0.75rem;
+    gap: 0.1rem;
+`;
+
+const Time = styled.span`
+    font-weight: 500;
+`;
+
+const Category = styled.span`
+    color: black;
+    padding: 0.1rem;
+    font-weight: 500;
 `;
 
 const EmptyItem = styled.div`
@@ -85,6 +105,8 @@ function CalendarMonth({ month, dailyTasks, selectedDay, handleSelectedDay, setS
 
     const ref = useClickOutside(closeTooltip);
 
+    // console.log(dailyTasks);
+
     return (
         <OuterCalendarMonth>
             <div>{yearMonths[month]} 2026</div>
@@ -92,9 +114,12 @@ function CalendarMonth({ month, dailyTasks, selectedDay, handleSelectedDay, setS
                     {
                     days.map(day => {
                         const date = [day.year, day.month.toString().padStart(2, "0"), day.dayNumber.toString().padStart(2, "0")].join("-");
-
                         return (<StyledDay key={day.dayNumber}> 
                             <CalendarDay key={day.dayNumber} onClick={() => handleSelectedDay(date)} $selected={date === selectedDay} ref={date === selectedDay ? ref : null}>
+                                 
+                                {dailyTasks[date] && <CheckIcon>
+                                    <FontAwesomeIcon icon={faCheckCircle} />
+                                </CheckIcon>}
                                     {day.dayNumber}
                                     <div>
                                         {getWeekDay(day.weekday)}
@@ -102,15 +127,19 @@ function CalendarMonth({ month, dailyTasks, selectedDay, handleSelectedDay, setS
                             </CalendarDay>
                             
                                 {
-                                selectedDay === date && <Tooltip>
+                                selectedDay === date && <Tooltip ref={ref}>
                                     <TooltipArrow />
                                     {dailyTasks[selectedDay] ? <TooltipList>
                                         <TooltipTitle>
-                                            Completed tasks on {date} ({dailyTasks[selectedDay].length})
+                                            Completed tasks on <Day>{date}</Day> ({dailyTasks[selectedDay].length})
                                         </TooltipTitle>
+
                                         {dailyTasks[selectedDay].map((task, i) => <TooltipListItem key={i}>
                                             <FontAwesomeIcon icon={faCheckCircle} />
-                                            {task}
+                                            {task.name} <Time>({bucharestTimeFormat(new Date(dailyTasks[date][i].completedAt)).slice(12,17)})</Time>
+                                            <Category>
+                                                {task.category}
+                                            </Category>
                                         </TooltipListItem>)}
                                     </TooltipList> : <EmptyItem>
                                             No tasks for selected day!

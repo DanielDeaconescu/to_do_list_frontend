@@ -2,16 +2,24 @@ import { useEffect } from "react";
 import CalendarMonth from "../components/CalendarMonth/CalendarMonth"
 import { useState } from "react";
 import styled from "styled-components";
+import Spinner from "../components/Spinner/Spinner";
 
 const StyledMyProgress = styled.div`
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: 2rem 0;
-    overflow-x: hidden;
+`;
+
+const StyledContainer = styled.div`
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 `;
 
 const Title = styled.div``;
+
 const Months = styled.div`
     display: flex;
     align-items: center;
@@ -25,6 +33,7 @@ function MyProgress() {
     const [startingMonth, setStartingMonth] = useState("");
     const [currentMonth, setCurrentMonth] = useState("");
     const [completedTasks, setCompletedTasks] = useState([]);
+    const [loading, setLoading] = useState(false);
 
     const [selectedDay, setSelectedDay] = useState(null);
 
@@ -33,17 +42,17 @@ function MyProgress() {
         else {setSelectedDay(taskDate);}
     };
 
-
     useEffect(() => {
         async function getTimePeriod() {
             try {
+                setLoading(true);
                 const res = await fetch(`${API_URL}/period`, {credentials: 'include'});
                 const data = await res.json();
                 const oldestDate = new Date(data.oldestDate);
                 setStartingMonth(oldestDate.getMonth());
                 const currentDate = new Date(Date.now());
                 setCurrentMonth(currentDate.getMonth());
-                
+                setLoading(false);
             } catch (err) {
                 console.log(err);
             }
@@ -65,14 +74,12 @@ function MyProgress() {
     
     let dailyTasks = {
     };
-    
-    
+
     
     for (let task of completedTasks) {
         const completedDate = task.completedAt.slice(0, 10);
-        dailyTasks[completedDate] = dailyTasks[completedDate] ? [...dailyTasks[completedDate], task.name] : [task.name];
+        dailyTasks[completedDate] = dailyTasks[completedDate] ? [...dailyTasks[completedDate], task] : [task];
     }
-
 
     const range = [];
 
@@ -89,8 +96,9 @@ function MyProgress() {
             </Title>
 
             <Months>
+                {loading && <StyledContainer><Spinner /></StyledContainer>}
                 {
-                range.map((month) => <CalendarMonth month={month} key={month} dailyTasks={dailyTasks} selectedDay={selectedDay} handleSelectedDay={handleSelectedDay} setSelectedDay={setSelectedDay} />)
+                !loading && range.map((month) => <CalendarMonth month={month} key={month} dailyTasks={dailyTasks} selectedDay={selectedDay} handleSelectedDay={handleSelectedDay} setSelectedDay={setSelectedDay} completedTasks={completedTasks} />)
                 }
             </Months>            
         </StyledMyProgress>

@@ -5,7 +5,7 @@ const ArrowUp = styled.div`
     height: 0;
     border-left: 20px solid transparent;
     border-right: 20px solid transparent;
-    border-bottom: 20px solid lightgray;
+    border-bottom: 20px solid #BFC9D1;
     position: absolute;
     top: -5%;
     left: 50%;

@@ -5,6 +5,7 @@ import Task from "../components/Task/Task";
 import { useSearchParams } from "react-router";
 import Pagination from "../components/Pagination/Pagination";
 import VerticalNavbar from "../components/AppLayout/VerticalNavbar";
+import Spinner from '../components/Spinner/Spinner';
 
 const StyledMainPage = styled.div`
   display: grid;
@@ -27,12 +28,20 @@ const StyledList = styled.ul`
   margin: 0;
 `;
 
+const SpinnerContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+`;
+
 const API_URL = import.meta.env.VITE_APP_URL;
 
 function MainPage() {
   const [taskId, setTaskId] = useState(null);
   const [searchParams, setSearchParams] = useSearchParams();
   const [tasks, setTasks] = useState(null);
+  const [loading, setLoading] = useState(false);
   const [pageInfo, setPageInfo] = useState();
   const page = parseInt(searchParams.get("page"), 10) || 1;
 
@@ -50,6 +59,7 @@ function MainPage() {
 
   const fetchTasks = useCallback(async () => {
     try {
+      setLoading(true);
       const res = await fetch(`${API_URL}?category=${category}&page=${pageNum}`, {
         credentials: "include",
       });
@@ -58,6 +68,7 @@ function MainPage() {
         throw new Error(errorData.message || "Something went wrong!");
       }
       const data = await res.json();
+      setLoading(false);
       setTasks(data.tasks);
       setPageInfo(data);
 
@@ -80,7 +91,8 @@ function MainPage() {
       <TasksContainer>
           <AddNewTask fetchTasks={fetchTasks} />
           <StyledList>
-            {tasks?.map((task, i) => (
+            {loading && <SpinnerContainer><Spinner /></SpinnerContainer>}
+            {!loading && tasks?.map((task, i) => (
               <Task
                 key={task._id}
                 task={task}
