@@ -65,8 +65,6 @@ const StyledP = styled.p`
 function Avatar() {
     const {loading, currentUser, getUser} = useAuth();
     const [dropdown, setDropdown] = useState(false);
-
-    console.log("currentUser: ", currentUser);
     
     const ref = useRef(null);
 

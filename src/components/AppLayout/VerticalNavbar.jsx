@@ -33,25 +33,31 @@ const CategoryButton = styled.button`
     color: #fff;
 `;
 
-function VerticalNavbar({ handleCategoryChange, category }) {
+function VerticalNavbar({ handleCategoryChange, handleGetUrgentTasks, category }) {
     return (
         <StyledVerticalNavbar>
             <h4>Categories</h4>
             <StyledList>
                 <li>
-                    <CategoryButton $category={category === "work"} onClick={() => handleCategoryChange("work")}>Work</CategoryButton>
+                    <CategoryButton $category={category === "all"} onClick={() => handleCategoryChange("", "all")}>All tasks</CategoryButton>
                 </li>
                 <li>
-                    <CategoryButton $category={category === "personal"} onClick={() => handleCategoryChange("personal")}>Personal</CategoryButton>
+                    <CategoryButton $category={category === "work"} onClick={() => handleCategoryChange("", "work")}>Work</CategoryButton>
                 </li>
                 <li>
-                    <CategoryButton $category={category === "shopping"} onClick={() => handleCategoryChange("shopping")}>Shopping</CategoryButton>
+                    <CategoryButton $category={category === "personal"} onClick={() => handleCategoryChange("", "personal")}>Personal</CategoryButton>
                 </li>
                 <li>
-                    <CategoryButton $category={category === "health"} onClick={() => handleCategoryChange("health")}>Health</CategoryButton>
+                    <CategoryButton $category={category === "shopping"} onClick={() => handleCategoryChange("", "shopping")}>Shopping</CategoryButton>
                 </li>
                 <li>
-                    <CategoryButton $category={category === "finance"} onClick={() => handleCategoryChange("finance")}>Finance</CategoryButton>
+                    <CategoryButton $category={category === "health"} onClick={() => handleCategoryChange("", "health")}>Health</CategoryButton>
+                </li>
+                <li>
+                    <CategoryButton $category={category === "finance"} onClick={() => handleCategoryChange("", "finance")}>Finance</CategoryButton>
+                </li>
+                <li>
+                    <CategoryButton $category={category === "urgent"} onClick={() => handleGetUrgentTasks()}>Urgent</CategoryButton>
                 </li>
             </StyledList>
         </StyledVerticalNavbar>

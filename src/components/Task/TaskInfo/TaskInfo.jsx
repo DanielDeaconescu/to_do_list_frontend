@@ -56,7 +56,7 @@ function TaskInfo({ task }) {
         <StyledP>Due:</StyledP>
         <div>
           <FontAwesomeIcon icon={faCalendar} />
-          {task.dueDate.dueDay}
+          {task.dueDate.dueDay.slice(0,10)}
         </div>
         <div>
           <FontAwesomeIcon icon={faClock} />

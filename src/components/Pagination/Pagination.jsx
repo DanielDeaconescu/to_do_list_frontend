@@ -38,7 +38,6 @@ function Pagination({ onPageChange, lastPage, currentPage, setPageNum }) {
             $active={p === currentPage}
             onClick={() => {
               onPageChange(p);
-              setPageNum(p);
             }}
           >
             {p}

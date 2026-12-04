@@ -13,7 +13,7 @@ const StyledButton = styled.button`
   border-radius: 0.25rem;
 `;
 
-function EditButton({ task, fetchTasks }) {
+function EditButton({ task, fetchTasks, search }) {
   const API_URL = import.meta.env.VITE_APP_URL;
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editTask, setEditTask] = useState(null);
@@ -54,6 +54,7 @@ function EditButton({ task, fetchTasks }) {
             editTask={editTask}
             onCloseModal={onCloseModal}
             fetchTasks={fetchTasks}
+            search={search}
           />
         </Modal>
       )}

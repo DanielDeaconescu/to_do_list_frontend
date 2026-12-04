@@ -19,7 +19,7 @@ const CancelButton = styled.button`
   border-radius: 0.25rem;
 `;
 
-function DeleteForm({ onCloseModal, taskId, fetchTasks }) {
+function DeleteForm({ onCloseModal, taskId, fetchTasks, search }) {
   const API_URL = import.meta.env.VITE_APP_URL;
   
   const csrfToken = useCsrf();
@@ -39,7 +39,7 @@ function DeleteForm({ onCloseModal, taskId, fetchTasks }) {
         const errorData = await result.json();
         throw new Error(errorData.message || "Something went wrong!");
       }
-      await fetchTasks();
+      await fetchTasks(search);
       onCloseModal();
     } catch (err) {
       console.log(err);

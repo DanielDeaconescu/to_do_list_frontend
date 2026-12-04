@@ -54,7 +54,7 @@ const RevealedDetails = styled.div`
   }
 `;
 
-function Task({ task, fetchTasks }) {
+function Task({ task, fetchTasks, search, category }) {
 
   return (
     <StyledTask $completed={task.completed} $priority={task.priority}>
@@ -64,7 +64,7 @@ function Task({ task, fetchTasks }) {
             <RevealedDetails>
               <TaskInfo task={task} />
               {/* Action buttons */}
-              <ActionButtons task={task} fetchTasks={fetchTasks} />
+              <ActionButtons task={task} fetchTasks={fetchTasks} search={search} category={category} />
             </RevealedDetails>
           </Inner>
       </ExpendableContent>

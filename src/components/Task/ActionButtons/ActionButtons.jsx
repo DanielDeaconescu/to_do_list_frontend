@@ -10,16 +10,17 @@ const StyledActionButtons = styled.div`
   margin-bottom: auto;
 `;
 
-function ActionButtons({ task, setIsModalOpen, fetchTasks }) {
+function ActionButtons({ task, setIsModalOpen, fetchTasks, search, category }) {
   return (
     <StyledActionButtons>
       <EditButton
         task={task}
         setIsModalOpen={setIsModalOpen}
         fetchTasks={fetchTasks}
+        search={search}
       />
-      <DeleteButton fetchTasks={fetchTasks} task={task} />
-      <MarkCompletedButton taskId={task._id} fetchTasks={fetchTasks} />
+      <DeleteButton fetchTasks={fetchTasks} task={task} search={search} />
+      <MarkCompletedButton taskId={task._id} fetchTasks={fetchTasks} search={search} category={category} />
     </StyledActionButtons>
   );
 }

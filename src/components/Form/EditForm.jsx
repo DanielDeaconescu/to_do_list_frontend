@@ -20,7 +20,7 @@ const EditButton = styled.button`
   border-radius: 0.25rem;
 `;
 
-function EditForm({ onCloseModal, fetchTasks, editTask }) {
+function EditForm({ onCloseModal, fetchTasks, editTask, search }) {
   const API_URL = import.meta.env.VITE_APP_URL;
 
   const [taskId, setTaskId] = useState("");
@@ -30,6 +30,8 @@ function EditForm({ onCloseModal, fetchTasks, editTask }) {
   const [dueDate, setDueDate] = useState({ dueDay: "", dueHour: "" });
   const [priority, setPriority] = useState("");
   const [tags, setTags] = useState([]);
+
+  console.log("editTask: ", editTask);
   
 
   useEffect(() => {
@@ -76,7 +78,7 @@ function EditForm({ onCloseModal, fetchTasks, editTask }) {
       }
 
       onCloseModal();
-      await fetchTasks();
+      await fetchTasks(search);
     } catch (err) {
       console.log(err);
     }

@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { getCsrfToken } from "../../../../helpers/getCsrfToken";
+import { useState } from "react";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleCheck } from "@fortawesome/free-solid-svg-icons";
@@ -13,7 +12,8 @@ const StyledButton = styled.button`
   border-radius: 0.25rem;
 `;
 
-function MarkCompletedButton({ taskId, fetchTasks }) {
+function MarkCompletedButton({ taskId, fetchTasks, search, category }) {
+  console.log(category);
   
   const API_URL = import.meta.env.VITE_APP_URL;
   const [, setCompleted] = useState(false);
@@ -36,7 +36,7 @@ function MarkCompletedButton({ taskId, fetchTasks }) {
 
       await res.json();
       setCompleted((t) => !t);
-      await fetchTasks();
+      await fetchTasks(search, category);
     } catch (error) {
       console.log(error);
     }

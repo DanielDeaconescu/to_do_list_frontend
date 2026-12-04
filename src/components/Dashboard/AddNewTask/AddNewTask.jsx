@@ -6,7 +6,12 @@ import EditForm from "../../Form/EditForm";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
 
-const StyledAddNewTask = styled.div``;
+const StyledAddNewTask = styled.div`
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+`;
 
 const StyledButton = styled.button`
   background-color: rgb(20, 66, 114);
@@ -15,7 +20,6 @@ const StyledButton = styled.button`
   border-radius: 0.25rem;
   color: #fff;
   transition: all 0.3s ease;
-  margin-bottom: 1rem;
 
   &:hover {
     background-color: rgb(15, 50, 87);
