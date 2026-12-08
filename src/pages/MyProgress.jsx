@@ -3,12 +3,14 @@ import CalendarMonth from "../components/CalendarMonth/CalendarMonth"
 import { useState } from "react";
 import styled from "styled-components";
 import Spinner from "../components/Spinner/Spinner";
+import Legend from "../components/Legend/Legend";
 
 const StyledMyProgress = styled.div`
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: 2rem 0;
+    height: 100%;
 `;
 
 const StyledContainer = styled.div`
@@ -18,7 +20,16 @@ const StyledContainer = styled.div`
   align-items: center;
 `;
 
-const Title = styled.div``;
+const Title = styled.div`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+`;
+
+const TitleText = styled.div`
+    margin-left: auto;
+`;
 
 const Months = styled.div`
     display: flex;
@@ -38,8 +49,7 @@ function MyProgress() {
     const [selectedDay, setSelectedDay] = useState(null);
 
     const handleSelectedDay = (taskDate) => {
-        if (taskDate === selectedDay) {setSelectedDay(null);}
-        else {setSelectedDay(taskDate);}
+        setSelectedDay(taskDate);
     };
 
     useEffect(() => {
@@ -72,13 +82,13 @@ function MyProgress() {
         getTimePeriod();
     }, []);
     
-    let dailyTasks = {
+    let completedTasksPerDay = {
     };
 
     
     for (let task of completedTasks) {
         const completedDate = task.completedAt.slice(0, 10);
-        dailyTasks[completedDate] = dailyTasks[completedDate] ? [...dailyTasks[completedDate], task] : [task];
+        completedTasksPerDay[completedDate] = completedTasksPerDay[completedDate] ? [...completedTasksPerDay[completedDate], task] : [task];
     }
 
     const range = [];
@@ -89,16 +99,20 @@ function MyProgress() {
 
 
     return (
-        <StyledMyProgress className="container">
+        <StyledMyProgress>
             <Title>
-                <h4>My Progress</h4>
-                <p>See the completed tasks from each day.</p>
+                <TitleText>
+                    <h4>My Progress</h4>
+                    <p>See the completed tasks from each day.</p>
+                </TitleText>
+                
+                <Legend />
             </Title>
 
             <Months>
                 {loading && <StyledContainer><Spinner /></StyledContainer>}
                 {
-                !loading && range.map((month) => <CalendarMonth month={month} key={month} dailyTasks={dailyTasks} selectedDay={selectedDay} handleSelectedDay={handleSelectedDay} setSelectedDay={setSelectedDay} completedTasks={completedTasks} />)
+                !loading && range.map((month) => <CalendarMonth month={month} key={month} completedTasksPerDay={completedTasksPerDay} selectedDay={selectedDay} handleSelectedDay={handleSelectedDay} setSelectedDay={setSelectedDay} completedTasks={completedTasks} />)
                 }
             </Months>            
         </StyledMyProgress>

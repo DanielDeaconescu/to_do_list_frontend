@@ -20,7 +20,7 @@ const Window = styled.div`
   border-radius: 0.5rem;
   min-width: 275px;
   width: 35%;
-  
+  z-index: 1010;
   overflow: auto;
   position: relative;
   
@@ -53,10 +53,11 @@ function Modal({ children, isModalOpen, onCloseModal, label = "Dialog" }) {
   if (!isModalOpen) return null;
 
   return createPortal(
-    <StyledModal>
-      <Window ref={ref} role="dialog" aria-modal="true" aria-label={label}>
+    <StyledModal className="overlay">
+      <Window ref={ref} role="dialog" aria-modal="true" aria-label={label} className="modal-window">
         <CloseBtnContainer>
-          <CloseBtn type="button" onClick={() => onCloseModal()}>
+          <CloseBtn type="button" onClick={() => {
+            onCloseModal()}}>
             <FontAwesomeIcon icon={faXmark} />
           </CloseBtn>
         </CloseBtnContainer>

@@ -1,3 +1,5 @@
+import { faCopyright } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styled from "styled-components";
 
 const StyledFooter = styled.footer`
@@ -11,11 +13,19 @@ const StyledFooter = styled.footer`
 `;
 
 function Footer() {
+  const newDate = new Date();
+  const currentYear = newDate.getFullYear();
+
+
   return (
     <StyledFooter>
-      <div>Created by Webvertize</div>
-      <div>All rights reserved</div>
-      <div>2026</div>
+      <div>Created by 
+        Daniel Deaconescu at <strong>Webvertize</strong>
+      </div>
+      <div>
+        <FontAwesomeIcon icon={faCopyright} />
+        All rights reserved.</div>
+      <div>{currentYear}</div>
     </StyledFooter>
   );
 }

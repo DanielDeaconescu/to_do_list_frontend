@@ -9,6 +9,22 @@ const StyledForm = styled.form`
     flex-direction: column;
 `;
 
+const UpdateButton = styled.button`
+    display: flex;
+    justify-content: center;
+    border: none;
+    background-color: rgb(20, 74, 92);
+    color: #fff;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+
+    &:hover {
+        background-color: rgb(15, 56, 70);
+    }
+`;
+
 const ProfilePicImg = styled.div`
     width: 125px;
     height: 125px;
@@ -100,7 +116,7 @@ function UserForm({user, onCloseModal, setUser}) {
             <FormRow label="Email">
                 <input type="text" name="email" className="form-control" value={email} onChange={(e) => setEmail(e.target.value)} />
             </FormRow>
-            <button>Update</button>
+            <UpdateButton>Update</UpdateButton>
         </StyledForm>
     )
 }

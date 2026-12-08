@@ -20,7 +20,7 @@ const EditButton = styled.button`
   border-radius: 0.25rem;
 `;
 
-function EditForm({ onCloseModal, fetchTasks, editTask, search }) {
+function EditForm({ onCloseModal, fetchTasks, editTask, search, category: category1, onGetUrgentTasks }) {
   const API_URL = import.meta.env.VITE_APP_URL;
 
   const [taskId, setTaskId] = useState("");
@@ -30,10 +30,7 @@ function EditForm({ onCloseModal, fetchTasks, editTask, search }) {
   const [dueDate, setDueDate] = useState({ dueDay: "", dueHour: "" });
   const [priority, setPriority] = useState("");
   const [tags, setTags] = useState([]);
-
-  console.log("editTask: ", editTask);
   
-
   useEffect(() => {
     if (!editTask) return;
     setTaskId(editTask?._id);
@@ -78,7 +75,7 @@ function EditForm({ onCloseModal, fetchTasks, editTask, search }) {
       }
 
       onCloseModal();
-      await fetchTasks(search);
+      category1 === 'urgent' ? await onGetUrgentTasks() : await fetchTasks(search, category1);
     } catch (err) {
       console.log(err);
     }
@@ -114,7 +111,7 @@ function EditForm({ onCloseModal, fetchTasks, editTask, search }) {
           value={category}
           onChange={(e) => setCategory(e.target.value)}
         >
-          <option value="" disabled selected>Choose Category</option>
+          <option value="" disabled defaultValue={""}>Choose Category</option>
           <option value="work">
             Work
           </option>
@@ -162,7 +159,7 @@ function EditForm({ onCloseModal, fetchTasks, editTask, search }) {
           value={priority}
           onChange={(e) => setPriority(e.target.value)}
         >
-          <option value="" disabled selected>Choose Priority</option>
+          <option value="" disabled defaultValue={""}>Choose Priority</option>
           <option value="low">
             Low
           </option>

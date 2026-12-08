@@ -14,7 +14,7 @@ const SpinnerContainer = styled.div`
     justify-content: center;
 `;
 
-function WindowTasks({ tasks, fetchTasks, loading, error, search, category }) {
+function WindowTasks({ tasks, fetchTasks, loading, error, search, category, onGetUrgentTasks }) {
 
     if (tasks?.length === 0) return <div>No results!</div>
 
@@ -24,7 +24,7 @@ function WindowTasks({ tasks, fetchTasks, loading, error, search, category }) {
         <>
         <StyledWindowTasks>
             {
-                tasks?.map((task, i) => <Task key={i} task={task} fetchTasks={fetchTasks} search={search} category={category} />)
+                tasks?.map((task, i) => <Task key={i} task={task} fetchTasks={fetchTasks} search={search} category={category} onGetUrgentTasks={onGetUrgentTasks} />)
             }
         </StyledWindowTasks>
         </>

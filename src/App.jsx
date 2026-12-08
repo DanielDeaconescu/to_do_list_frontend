@@ -7,7 +7,6 @@ import SignupPage from "./pages/SignupPage";
 import ResetPassword from "./pages/ResetPassword";
 import NewPassword from "./pages/NewPassword";
 import MainPage from "./pages/MainPage";
-import MyInfo from "./pages/MyInfo";
 import MyProgress from "./pages/MyProgress";
 
 // color pallete:
@@ -32,9 +31,6 @@ function App() {
               <Route path="/progress" element={<MyProgress />} />
             </Route>
 
-            <Route element={<ProtectedRoutes />}>
-              <Route path="/me" element={<MyInfo />} />
-            </Route>
 
             <Route element={<ProtectedRoutes />}>
               <Route path="/" element={<MainPage />} />

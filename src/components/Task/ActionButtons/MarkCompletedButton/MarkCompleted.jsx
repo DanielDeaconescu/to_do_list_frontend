@@ -13,7 +13,6 @@ const StyledButton = styled.button`
 `;
 
 function MarkCompletedButton({ taskId, fetchTasks, search, category }) {
-  console.log(category);
   
   const API_URL = import.meta.env.VITE_APP_URL;
   const [, setCompleted] = useState(false);
