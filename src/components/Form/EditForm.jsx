@@ -30,6 +30,7 @@ function EditForm({ onCloseModal, fetchTasks, editTask, search, category: catego
   const [dueDate, setDueDate] = useState({ dueDay: "", dueHour: "" });
   const [priority, setPriority] = useState("");
   const [tags, setTags] = useState([]);
+  const searchWord = search || "";
   
   useEffect(() => {
     if (!editTask) return;
@@ -75,7 +76,7 @@ function EditForm({ onCloseModal, fetchTasks, editTask, search, category: catego
       }
 
       onCloseModal();
-      category1 === 'urgent' ? await onGetUrgentTasks() : await fetchTasks(search, category1);
+      category1 === 'urgent' ? await onGetUrgentTasks() : await fetchTasks(searchWord, category1);
     } catch (err) {
       console.log(err);
     }

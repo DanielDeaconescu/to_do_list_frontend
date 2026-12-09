@@ -26,7 +26,7 @@ const StyledButton = styled.button`
   }
 `;
 
-function AddNewTask({ fetchTasks }) {
+function AddNewTask({ fetchTasks, category }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const onCloseModal = () => setIsModalOpen(false);
@@ -38,7 +38,7 @@ function AddNewTask({ fetchTasks }) {
         Add new task
       </StyledButton>
       <Modal isModalOpen={isModalOpen} onCloseModal={onCloseModal}>
-        <EditForm onCloseModal={onCloseModal} fetchTasks={fetchTasks} />
+        <EditForm onCloseModal={onCloseModal} fetchTasks={fetchTasks} category={category} />
       </Modal>
     </StyledAddNewTask>
   );

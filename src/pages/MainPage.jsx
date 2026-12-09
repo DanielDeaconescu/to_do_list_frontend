@@ -112,7 +112,7 @@ function MainPage() {
     <StyledMainPage>
       <VerticalNavbar handleCategoryChange={handleCategoryChange} handleGetUrgentTasks={handleGetUrgentTasks} category={category} />
       <TasksContainer>
-          <Dashboard handleGetUrgentTasks={handleGetUrgentTasks} handleSearch={handleSearch} setSearch={setSearch} />
+          <Dashboard handleGetUrgentTasks={handleGetUrgentTasks} handleSearch={handleSearch} setSearch={setSearch} fetchTasks={fetchTasks} category={category} />
           <WindowTasks tasks={tasks} loading={loading} error={error} fetchTasks={fetchTasks} search={search} category={category} onGetUrgentTasks={getUrgentTasks} />
       </TasksContainer>
     </StyledMainPage>

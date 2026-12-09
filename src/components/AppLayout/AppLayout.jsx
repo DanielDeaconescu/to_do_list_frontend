@@ -2,6 +2,8 @@ import { Outlet } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import styled from "styled-components";
+import Credentials from "./Credentials";
+import { useAuth } from "../../contexts/AuthContext";
 
 const StyledAppLayout = styled.div`
   display: grid;
@@ -21,11 +23,14 @@ const StyledMain = styled.main`
 `;
 
 function AppLayout() {
+  const {auth} = useAuth();
+
   return (
     <StyledAppLayout>
       <Navbar />
       <StyledMain>
         <Outlet />
+        {!auth.isAuthenticated && <Credentials />}
       </StyledMain>
       <Footer />
     </StyledAppLayout>

@@ -8,10 +8,10 @@ const StyledDashboard = styled.div`
     margin-bottom: 1rem;
 `;
 
-function Dashboard({ fetchTasks, handleGetUrgentTasks, handleSearch, setSearch }) {
+function Dashboard({ fetchTasks, handleGetUrgentTasks, handleSearch, setSearch, category }) {
     return (
         <StyledDashboard>
-            <AddNewTask fetchTasks={fetchTasks} />
+            <AddNewTask fetchTasks={fetchTasks} category={category} />
             {/* TO DO: create a search bar */}
             <Searchbar handleSearch={handleSearch} setSearch={setSearch} />
             <GetUrgentTasks handleGetUrgentTasks={handleGetUrgentTasks} />
