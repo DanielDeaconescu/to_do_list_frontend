@@ -3,10 +3,19 @@ import FormRow from "../FormRow"
 import { useEffect, useState } from "react";
 import { useCsrf } from "../../contexts/CsrfContext";
 import { useAuth } from "../../contexts/AuthContext";
+import Spinner from "../Spinner/Spinner";
 
 const StyledForm = styled.form`
     display: flex;
     flex-direction: column;
+`;
+
+const Error = styled.div`
+    color: #fff;
+    text-align: center;
+    background-color: rgb(255, 83, 83);
+    padding: 0.5rem;
+    border-radius: 0.5rem;
 `;
 
 const UpdateButton = styled.button`
@@ -25,6 +34,13 @@ const UpdateButton = styled.button`
     }
 `;
 
+const Updating = styled.div`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+`;
+
 const ProfilePicImg = styled.div`
     width: 125px;
     height: 125px;
@@ -41,6 +57,8 @@ function UserForm({user, onCloseModal, setUser}) {
     const csrfToken = useCsrf();
     const [preview, setPreview] = useState();
     const [profilePic, setProfilePic] = useState(null);
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
     const {getUser} = useAuth();
     
@@ -67,6 +85,7 @@ function UserForm({user, onCloseModal, setUser}) {
         formData.append('email', email);
 
         try {
+            setLoading(true);
             const res = await fetch(`${API_URL}/user`, {
                 method: 'POST',
                 headers: {'X-CSRF-Token': csrfToken},
@@ -76,6 +95,7 @@ function UserForm({user, onCloseModal, setUser}) {
 
             if (!res.ok) {
                 const errorData = await res.json();
+                setError(errorData.message);
                 throw new Error(errorData.message || "Something went wrong!");
             }
 
@@ -83,10 +103,10 @@ function UserForm({user, onCloseModal, setUser}) {
             setUser(data.user);
             await getUser();
             onCloseModal();
-
-
+            setLoading(false);
         } catch (err) {
-            console.log(err);
+            console.log("the error: ", err);
+            setLoading(false);
         }
     }
 
@@ -100,6 +120,9 @@ function UserForm({user, onCloseModal, setUser}) {
 
     return (
         <StyledForm onSubmit={(e) => handleSubmit(e)}>
+            <div>
+                {error && <Error>{error}</Error>}
+            </div>
             <h3>Your info</h3>
 
             <FormRow label="Profile Pic">
@@ -114,7 +137,11 @@ function UserForm({user, onCloseModal, setUser}) {
             <FormRow label="Email">
                 <input type="text" name="email" className="form-control" value={email} onChange={(e) => setEmail(e.target.value)} />
             </FormRow>
-            <UpdateButton>Update</UpdateButton>
+            <UpdateButton>
+                {
+                    loading ? <Updating><Spinner /><div>Updating...</div></Updating> : <div>Update</div>
+                }
+                </UpdateButton>
         </StyledForm>
     )
 }
