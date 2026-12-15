@@ -38,6 +38,8 @@ function Avatar() {
     const {loading, currentUser, getUser} = useAuth();
     const [dropdown, setDropdown] = useState(false);
 
+    console.log("currentUser: ", currentUser);
+
     const closeDropdown = (e) => {
         if (e.target.closest('.overlay')) return;
         setDropdown(false);
@@ -53,7 +55,7 @@ function Avatar() {
         <StyledAvatar ref={ref}>        
                 <DropDownButton onClick={() => setDropdown((o) => !o)}>
                     <ImageContainer>
-                        <StyledImg src={API_URL + "/" + currentUser?.profilePic} alt="" />
+                        <StyledImg src={currentUser.profilePic} alt="" />
                     </ImageContainer>
                     <EmailContainer>
                         <StyledP>{currentUser?.email}</StyledP>

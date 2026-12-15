@@ -34,10 +34,12 @@ const UserProfilePic = styled.div`
 
 function User({user, setUser}) {
     const [isModalOpen, setIsModalOpen] = useState(false);
+    console.log("user in User: ", user);
+
     return (
         <StyledUser>
             <UserInfo className="d-flex">
-                <UserProfilePic $bg={imageUrl(user.profilePic)}></UserProfilePic>
+                <UserProfilePic $bg={user.profilePic}></UserProfilePic>
                 <UserName>
                     <FontAwesomeIcon icon={faUser} />
                     {user.name}

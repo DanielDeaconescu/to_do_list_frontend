@@ -37,7 +37,7 @@ const ProfilePicImg = styled.div`
 
 function UserForm({user, onCloseModal, setUser}) {
     const API_URL = import.meta.env.VITE_APP_URL;
-    const profilePicUrl = API_URL + "/" + user.profilePic;
+    const profilePicUrl = user.profilePic;
     const csrfToken = useCsrf();
     const [preview, setPreview] = useState();
     const [profilePic, setProfilePic] = useState(null);
@@ -47,8 +47,6 @@ function UserForm({user, onCloseModal, setUser}) {
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
-
-    console.log("profilePic in UserForm: ", profilePic);
 
     function handleFileChange(e) {
         const file = e.target.files[0];
