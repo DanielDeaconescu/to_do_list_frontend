@@ -5,8 +5,15 @@ import styled from "styled-components";
 import ResetPasswordButton from "./ResetPasswordButton";
 import {useEffect} from 'react';
 import FormRow from "../FormRow";
-import { Link } from "react-router-dom";
 import Signup from "./Signup";
+import Spinner from "../Spinner/Spinner";
+import Logo from "../Logo/Logo";
+
+const LoginFormContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+`;
 
 const StyledForm = styled.form`
   display: flex;
@@ -35,12 +42,20 @@ const StyledButton = styled.button`
   }
 `;
 
+const LoggingIn = styled.div`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+`;
+
 function LoginForm() {
   const API_URL = import.meta.env.VITE_APP_URL;
 
   const { login, error, validationError } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
 
@@ -55,40 +70,51 @@ function LoginForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      setLoading(true);
       await login({ email: email, password: password });
       navigate("/");
+      setLoading(false);
     } catch (err) {
       console.log(err);
+      setLoading(false);
     }
   };
 
   return (
-    <StyledForm onSubmit={(e) => handleSubmit(e)} noValidate>
-      {error && <ErrorText>{error}</ErrorText>}
-        <FormRow label="Email" error={validationError.email?.msg}>
-          <input
-            type="email"
-            name="email"
-            className="form-control"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
+    <LoginFormContainer>
+      <Logo />
+      <StyledForm onSubmit={(e) => handleSubmit(e)} noValidate>
+        {error && <ErrorText>{error}</ErrorText>}
+          <FormRow label="Email" error={validationError.email?.msg}>
+            <input
+              type="email"
+              name="email"
+              className="form-control"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+        </FormRow>
+        <FormRow label="Password" error={validationError.password?.msg}>
+            <input
+              type="password"
+              name="password"
+              className="form-control"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
           />
-      </FormRow>
-      <FormRow label="Password" error={validationError.password?.msg}>
-          <input
-            type="password"
-            name="password"
-            className="form-control"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-        />
-      </FormRow>
-      <StyledButton type="submit">Log In</StyledButton>
-      <ResetPasswordButton />
-      <Signup />
-    </StyledForm>
+        </FormRow>
+        <StyledButton type="submit">
+          {loading ? <LoggingIn>
+            <Spinner $size={20} /> <div>Logging In...</div>
+            </LoggingIn> : <div>Log In</div>}
+          
+          </StyledButton>
+        <ResetPasswordButton />
+        <Signup />
+      </StyledForm>
+    </LoginFormContainer>
   );
 }
 

@@ -112,7 +112,7 @@ function AvatarDropdown() {
     }, [API_URL])
 
     if (loading) return <StyledAvatarDropdown>
-        <Spinner />
+        <Spinner $size={24} />
     </StyledAvatarDropdown>
 
     return (

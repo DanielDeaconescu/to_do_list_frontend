@@ -3,6 +3,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import { Link } from "react-router-dom";
 import Avatar from "../Avatar/Avatar";
 import Spinner from "../Spinner/Spinner";
+import Logo from "../Logo/Logo";
 
 const StyledUl = styled.ul`
   display: flex;
@@ -16,6 +17,13 @@ const StyledUl = styled.ul`
   font-size: 0.9rem;
 `;
 
+const Loading = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+`;
+
 const StyledLink = styled(Link)`
   color: #fff;
   text-decoration: none;
@@ -26,22 +34,20 @@ function Navbar() {
 
   if (loading) {
     return <StyledUl>
-      <Spinner />
+        <Spinner $size={24} />
     </StyledUl>
   }
 
   return (
     <StyledUl>
-    
-      {auth.isAuthenticated && (
+        {auth.isAuthenticated && (
         <li>
           <StyledLink to="/">Tasks</StyledLink>
         </li>
       )}
-
       {auth.isAuthenticated && <li>
           <StyledLink to="/progress">My Progress</StyledLink>
-        </li>}
+      </li>}
 
       {!auth.isAuthenticated && (
         <li>
@@ -53,7 +59,7 @@ function Navbar() {
           <StyledLink to="/signup">Sign up</StyledLink>
         </li>
       )}
-      {auth.isAuthenticated && <Avatar />}      
+      {auth.isAuthenticated && <Avatar />}
     </StyledUl>
   );
 }

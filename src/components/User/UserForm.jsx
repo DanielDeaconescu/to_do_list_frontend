@@ -139,7 +139,7 @@ function UserForm({user, onCloseModal, setUser}) {
             </FormRow>
             <UpdateButton>
                 {
-                    loading ? <Updating><Spinner /><div>Updating...</div></Updating> : <div>Update</div>
+                    loading ? <Updating><Spinner $size={24} /><div>Updating...</div></Updating> : <div>Update</div>
                 }
                 </UpdateButton>
         </StyledForm>

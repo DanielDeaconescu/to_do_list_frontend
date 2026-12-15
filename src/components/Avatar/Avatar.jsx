@@ -38,8 +38,6 @@ function Avatar() {
     const {loading, currentUser, getUser} = useAuth();
     const [dropdown, setDropdown] = useState(false);
 
-    console.log("currentUser: ", currentUser);
-
     const closeDropdown = (e) => {
         if (e.target.closest('.overlay')) return;
         setDropdown(false);
