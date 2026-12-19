@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { useCsrf } from "./CsrfContext";
 import { getCsrfToken } from "../helpers/getCsrfToken";
 
@@ -13,8 +13,8 @@ export function AuthProvider({ children }) {
   
 
   const csrfToken = useCsrf();
-  
-    async function getUser() {
+
+    const getUser = useCallback(async () => {
         try {
         const res = await fetch(`${API_URL}/user`, {
             credentials: "include",
@@ -26,13 +26,20 @@ export function AuthProvider({ children }) {
         const fetchedUser = await res.json();
         console.log("fetched user: ", fetchedUser);
 
-        setAuth({ isAuthenticated: true, user: fetchedUser });
+        setAuth({ isAuthenticated: true, user: fetchedUser.user });
         setLoading(false);
+
+        // return auth.user;
 
         } catch (err) {
         console.log(err);
         }
-    }
+    }, [API_URL]);
+    
+
+    useEffect(() => {
+      getUser();
+    }, [getUser]);
 
   useEffect(() => {
     fetch(`${API_URL}/status`, {
@@ -50,6 +57,7 @@ export function AuthProvider({ children }) {
   }, [API_URL, csrfToken]);
 
   const currentUser = auth.user;
+  console.log("currentUser: ", currentUser);
 
   useEffect(() => {
     getCsrfToken();

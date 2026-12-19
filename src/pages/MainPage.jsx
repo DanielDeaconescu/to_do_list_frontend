@@ -15,6 +15,7 @@ const TasksContainer = styled.div`
   display: flex;
   flex-direction: column;
   padding: 1rem 3.5rem;
+  overflow: auto;
 `;
 
 const API_URL = import.meta.env.VITE_APP_URL;

@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import styled from "styled-components";
-import { getCsrfToken } from "../helpers/getCsrfToken";
 import { useCsrf } from "../contexts/CsrfContext";
 import FormRow from "../components/FormRow";
+import Spinner from "../components/Spinner/Spinner";
 
 const StyledLogin = styled.div`
   display: flex;
@@ -83,6 +83,7 @@ function NewPassword() {
 
         if (!result.ok) {
           const errorData = await result.json();
+          setStatusLink("invalid");
           throw new Error(errorData.message || "Something went wrong!");
         }
         
@@ -95,7 +96,7 @@ function NewPassword() {
     }
 
     getLinkValidation();
-  }, [token]);
+  }, [token, API_URL]);
 
   
 
@@ -113,13 +114,15 @@ function NewPassword() {
 
       if (!result.ok) throw new Error(data.message || "Password reset failed!");
 
-      navigate("/login");
+      navigate("/");
     } catch (error) {
       console.log(error);
     }
   };
 
-  if (statusLink === "checking") return <div>Checking link...</div>;
+  if (statusLink === "checking") return <StyledLogin>
+        <Spinner />
+      </StyledLogin>;
 
   if (statusLink === "invalid")
     return (
@@ -131,7 +134,7 @@ function NewPassword() {
   return (
     <StyledLogin>
       <StyledForm onSubmit={(e) => handleSubmit(e)}>
-        <FormRow label="New Password test" error={error}>
+        <FormRow label="New Password" error={error}>
           <input
             type="password"
             name="password"

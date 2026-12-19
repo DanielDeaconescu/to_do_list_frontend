@@ -82,6 +82,7 @@ function AvatarDropdown() {
     const API_URL = import.meta.env.VITE_APP_URL;
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
+    console.log("user in AvatarDropdown: ", user);
     
     const [isModalOpen, setIsModalOpen] = useState(false);
     const onCloseModal = () => {

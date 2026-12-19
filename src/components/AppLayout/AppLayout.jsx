@@ -10,10 +10,10 @@ const StyledAppLayout = styled.div`
   grid-template-rows: 0.5fr 8fr 0.5fr;
   height: 100dvh;
   width: 100%;
+  /* overflow: hidden; */
 `;
 
 const StyledMain = styled.main`
-  overflow: auto;
   background-image: linear-gradient(
     to bottom,
     rgb(196, 217, 242) 0%,

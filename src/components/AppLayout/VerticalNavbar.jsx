@@ -7,7 +7,7 @@ const StyledVerticalNavbar = styled.div`
     background-color: rgb(34, 79, 131);
     color: #fff;
     width: 100%;
-    justify-content: flex-end;
+    justify-content: flex-start;
     padding: 0.75rem;
     font-size: 0.9rem;
 `;

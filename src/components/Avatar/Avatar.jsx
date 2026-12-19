@@ -48,6 +48,7 @@ function Avatar() {
     if (loading) return <div>Loading...</div>;
 
     const API_URL = import.meta.env.VITE_APP_URL;
+    console.log(currentUser);
 
     return (
         <StyledAvatar ref={ref}>        

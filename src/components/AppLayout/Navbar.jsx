@@ -5,16 +5,28 @@ import Avatar from "../Avatar/Avatar";
 import Spinner from "../Spinner/Spinner";
 import Logo from "../Logo/Logo";
 
-const StyledUl = styled.ul`
+const StyledNavbar = styled.div`
   display: flex;
-  justify-content: flex-end;
+  background-color: rgb(34, 79, 131);
+  font-size: 0.9rem;
+`;
+
+const Container = styled.div`
+  display: flex;
+  justify-content: space-between;
   align-items: center;
   padding: 0.75rem;
-  background-color: rgb(34, 79, 131);
-  list-style: none;
+  width: 100%;
+  margin: 0 5rem;
+`;
+
+const NavbarLinks = styled.ul`
+  display: flex;
+  justify-content: flex-end;
   gap: 0.5rem;
   margin: 0;
-  font-size: 0.9rem;
+  padding: 0;
+  list-style: none;
 `;
 
 const Loading = styled.div`
@@ -33,34 +45,42 @@ function Navbar() {
   const { auth, loading } = useAuth();
 
   if (loading) {
-    return <StyledUl>
+    return <StyledNavbar>
         <Spinner $size={24} />
-    </StyledUl>
+    </StyledNavbar>
   }
 
   return (
-    <StyledUl>
-        {auth.isAuthenticated && (
-        <li>
-          <StyledLink to="/">Tasks</StyledLink>
-        </li>
-      )}
-      {auth.isAuthenticated && <li>
-          <StyledLink to="/progress">My Progress</StyledLink>
-      </li>}
+    <StyledNavbar>
+      <Container>
+        <div>
+          <Logo size={50} />
+        </div>
 
-      {!auth.isAuthenticated && (
-        <li>
-          <StyledLink to="/login">Log in</StyledLink>
-        </li>
-      )}
-      {!auth.isAuthenticated && (
-        <li>
-          <StyledLink to="/signup">Sign up</StyledLink>
-        </li>
-      )}
-      {auth.isAuthenticated && <Avatar />}
-    </StyledUl>
+        <NavbarLinks>
+          {auth.isAuthenticated && (
+          <li>
+            <StyledLink to="/">Tasks</StyledLink>
+          </li>
+        )}
+          {auth.isAuthenticated && <li>
+              <StyledLink to="/progress">My Progress</StyledLink>
+          </li>}
+
+          {!auth.isAuthenticated && (
+            <li>
+              <StyledLink to="/login">Log in</StyledLink>
+            </li>
+          )}
+          {!auth.isAuthenticated && (
+            <li>
+              <StyledLink to="/signup">Sign up</StyledLink>
+            </li>
+          )}
+          {auth.isAuthenticated && <Avatar />}
+        </NavbarLinks>
+        </Container>
+    </StyledNavbar>
   );
 }
 

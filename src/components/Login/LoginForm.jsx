@@ -82,7 +82,7 @@ function LoginForm() {
 
   return (
     <LoginFormContainer>
-      <Logo />
+      <Logo size={350} text={true} />
       <StyledForm onSubmit={(e) => handleSubmit(e)} noValidate>
         {error && <ErrorText>{error}</ErrorText>}
           <FormRow label="Email" error={validationError.email?.msg}>

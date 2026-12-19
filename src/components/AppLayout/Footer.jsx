@@ -1,6 +1,7 @@
 import { faCopyright } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styled from "styled-components";
+import Logo from "../Logo/Logo";
 
 const StyledFooter = styled.footer`
   display: flex;
@@ -19,7 +20,11 @@ function Footer() {
 
   return (
     <StyledFooter>
-      <div>Created by 
+      <div className="d-flex gap-1">
+        <div>
+          <Logo size={25} />
+        </div>
+        Created by 
         Daniel Deaconescu at <strong>Webvertize</strong>
       </div>
       <div>
