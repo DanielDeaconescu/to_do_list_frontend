@@ -82,7 +82,6 @@ function AvatarDropdown() {
     const API_URL = import.meta.env.VITE_APP_URL;
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
-    console.log("user in AvatarDropdown: ", user);
     
     const [isModalOpen, setIsModalOpen] = useState(false);
     const onCloseModal = () => {
@@ -100,7 +99,6 @@ function AvatarDropdown() {
             throw new Error(errorData.message || "Something went wrong!");
         }
         const fetchedUser = await res.json();
-        console.log("fetched user: ", fetchedUser);
 
         setUser(fetchedUser);
         setLoading(false);

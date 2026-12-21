@@ -59,7 +59,6 @@ function UserForm({user, onCloseModal, setUser}) {
     const [profilePic, setProfilePic] = useState(null);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
-    console.log("user in UserForm: ", user);
 
     const {getUser} = useAuth();
     
@@ -101,7 +100,7 @@ function UserForm({user, onCloseModal, setUser}) {
             }
 
             const data = await res.json();
-            setUser(data.user);
+            setUser(data);
             await getUser();
             onCloseModal();
             setLoading(false);
