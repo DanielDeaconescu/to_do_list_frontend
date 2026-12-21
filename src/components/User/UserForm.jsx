@@ -53,12 +53,13 @@ const ProfilePicImg = styled.div`
 
 function UserForm({user, onCloseModal, setUser}) {
     const API_URL = import.meta.env.VITE_APP_URL;
-    const profilePicUrl = user.profilePic;
+    const profilePicUrl = user?.user?.profilePic;
     const csrfToken = useCsrf();
     const [preview, setPreview] = useState();
     const [profilePic, setProfilePic] = useState(null);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+    console.log("user in UserForm: ", user);
 
     const {getUser} = useAuth();
     
@@ -112,9 +113,9 @@ function UserForm({user, onCloseModal, setUser}) {
 
     useEffect(() => {
         if (!user) return;
-        setProfilePic(user.profilePic);
-        setName(user.name);
-        setEmail(user.email);
+        setProfilePic(user?.user?.profilePic);
+        setName(user?.user?.name);
+        setEmail(user?.user?.email);
     }, [user])
 
 

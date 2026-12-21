@@ -85,12 +85,13 @@ function MyProgress() {
     let completedTasksPerDay = {
     };
 
-    
-    for (let task of completedTasks) {
-        const completedDate = task.completedAt.slice(0, 10);
-        completedTasksPerDay[completedDate] = completedTasksPerDay[completedDate] ? [...completedTasksPerDay[completedDate], task] : [task];
+    if (completedTasks) {
+        for (let task of completedTasks) {
+            const completedDate = task.completedAt.slice(0, 10);
+            completedTasksPerDay[completedDate] = completedTasksPerDay[completedDate] ? [...completedTasksPerDay[completedDate], task] : [task];
+        }
     }
-
+    
     const range = [];
 
     for (let i = startingMonth; i <= currentMonth; i++) {

@@ -48,6 +48,7 @@ export function AuthProvider({ children }) {
     })
       .then((res) => res.json())
       .then((data) => {
+        console.log("user after fetch to /status: ", data.user);
         setAuth({ isAuthenticated: data.isAuthenticated, user: data.user });
       })
       .catch((err) => console.log(err))
@@ -57,7 +58,7 @@ export function AuthProvider({ children }) {
   }, [API_URL, csrfToken]);
 
   const currentUser = auth.user;
-  console.log("currentUser: ", currentUser);
+  console.log("currentUser in useAuth: ", currentUser);
 
   useEffect(() => {
     getCsrfToken();
