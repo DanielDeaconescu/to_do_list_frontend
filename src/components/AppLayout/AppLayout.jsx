@@ -7,10 +7,10 @@ import { useAuth } from "../../contexts/AuthContext";
 
 const StyledAppLayout = styled.div`
   display: grid;
-  grid-template-rows: 0.5fr 8fr 0.5fr;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   height: 100dvh;
   width: 100%;
-  /* overflow: hidden; */
+  overflow: hidden;
 `;
 
 const StyledMain = styled.main`

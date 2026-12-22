@@ -18,6 +18,8 @@ const StyledTask = styled.li`
           ? "rgba(10, 20, 60, 0.9)"
           : "rgba(10, 15, 70, 0.9)"};
   transition: all 1s ease;
+  cursor: pointer;
+  width: 100%;
 `;
 
 const Title = styled.h6`
@@ -27,44 +29,35 @@ const Title = styled.h6`
 
 const ExpendableContent = styled.div`
   display: grid;
-  grid-template-rows: 0fr;
-    transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-
-  ${StyledTask}:hover & {
-    grid-template-rows: 1fr;
-  }
+  transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  grid-template-rows: ${(props) => props.$extended ? "1fr" : "0fr"};
 `;
 
 const Inner = styled.div`
   overflow: hidden;
 
-  ${StyledTask}:hover & {
+  /* ${StyledTask}:hover & {
     padding: 0.5rem 0.5rem 0.5rem 0;
-  }
+  } */
 `;
 
 const RevealedDetails = styled.div`
   display: flex;
-  opacity: 0;
+  opacity: ${(props) => (props.$extended ? "1" : "0")};
+  transform: ${(props) => (props.$extended ? "translateY(0)" : "unset")};
   transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
-
-  ${StyledTask}:hover & {
-    opacity: 1;
-    transform: translateY(0);
-  }
 `;
 
-function Task({ task, fetchTasks, search, category, onGetUrgentTasks }) {
-
+function Task({ task, fetchTasks, search, category, onGetUrgentTasks, onClickedTask, extended }) {
   return (
-    <StyledTask $completed={task.completed} $priority={task.priority}>
+    <StyledTask $completed={task.completed} $priority={task.priority} onClick={() => onClickedTask(task._id)}>
       <Title>{task?.name}</Title>
-      <ExpendableContent>
+      <ExpendableContent $extended={extended}>
           <Inner>
-            <RevealedDetails>
+            <RevealedDetails $extended={extended}>
               <TaskInfo task={task} />
               {/* Action buttons */}
-              <ActionButtons task={task} fetchTasks={fetchTasks} search={search} category={category} onGetUrgentTasks={onGetUrgentTasks} />
+              <ActionButtons className="actionButtons" task={task} fetchTasks={fetchTasks} search={search} category={category} onGetUrgentTasks={onGetUrgentTasks} />
             </RevealedDetails>
           </Inner>
       </ExpendableContent>

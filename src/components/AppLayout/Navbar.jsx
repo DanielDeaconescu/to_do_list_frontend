@@ -39,6 +39,9 @@ const Loading = styled.div`
 const StyledLink = styled(Link)`
   color: #fff;
   text-decoration: none;
+  font-family: "Roboto", sans-serif;
+  font-synthesis-weight: none;
+  font-weight: 400;
 `;
 
 function Navbar() {

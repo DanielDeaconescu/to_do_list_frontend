@@ -20,6 +20,7 @@ const StyledAvatarDropdown = styled.div`
     background-color: rgb(222, 227, 234);
     border-radius: 0.5rem;
     color: #000;
+    font-weight: 700;
 `;
 
 const ActionButtons = styled.div`

@@ -17,6 +17,7 @@ const DropDownButton = styled.div`
     color: #fff;
     cursor: pointer;
     font-size: 0.75rem;
+    font-weight: 700;
 `;
 
 const ImageContainer = styled.div``;

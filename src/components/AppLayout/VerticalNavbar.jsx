@@ -10,6 +10,7 @@ const StyledVerticalNavbar = styled.div`
     justify-content: flex-start;
     padding: 0.75rem;
     font-size: 0.9rem;
+    overflow-y: hidden;
 `;
 
 const StyledList = styled.ul`

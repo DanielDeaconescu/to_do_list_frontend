@@ -6,6 +6,14 @@ import Searchbar from "./Searchbar/Searchbar";
 const StyledDashboard = styled.div`
     display: flex;
     margin-bottom: 1rem;
+    position: sticky;
+    width: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: rgb(44, 116, 179);
+    padding: 1rem;
+    z-index: 9;
 `;
 
 function Dashboard({ fetchTasks, handleGetUrgentTasks, handleSearch, setSearch, category }) {

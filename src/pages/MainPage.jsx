@@ -14,8 +14,13 @@ const StyledMainPage = styled.div`
 const TasksContainer = styled.div`
   display: flex;
   flex-direction: column;
-  padding: 1rem 3.5rem;
   overflow: auto;
+  position: relative;
+`;
+
+const WindowTasksContainer = styled.div`
+  display: flex;
+  padding: 0 4rem;
 `;
 
 const API_URL = import.meta.env.VITE_APP_URL;
@@ -114,7 +119,9 @@ function MainPage() {
       <VerticalNavbar handleCategoryChange={handleCategoryChange} handleGetUrgentTasks={handleGetUrgentTasks} category={category} />
       <TasksContainer>
           <Dashboard handleGetUrgentTasks={handleGetUrgentTasks} handleSearch={handleSearch} setSearch={setSearch} fetchTasks={fetchTasks} category={category} />
-          <WindowTasks tasks={tasks} loading={loading} error={error} fetchTasks={fetchTasks} search={search} category={category} onGetUrgentTasks={getUrgentTasks} />
+          <WindowTasksContainer>
+              <WindowTasks tasks={tasks} loading={loading} error={error} fetchTasks={fetchTasks} search={search} category={category} onGetUrgentTasks={getUrgentTasks} />
+          </WindowTasksContainer>
       </TasksContainer>
     </StyledMainPage>
   );
