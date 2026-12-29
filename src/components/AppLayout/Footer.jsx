@@ -11,6 +11,7 @@ const StyledFooter = styled.footer`
   color: #fff;
   padding: 0.75rem;
   font-size: 0.9rem;
+  z-index: 10;
 `;
 
 function Footer() {
@@ -22,7 +23,7 @@ function Footer() {
     <StyledFooter>
       <div className="d-flex gap-1">
         <div>
-          <Logo size={25} />
+          <Logo size={25} withLink={true} />
         </div>
         Created by 
         Daniel Deaconescu at <strong>Webvertize</strong>

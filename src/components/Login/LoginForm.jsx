@@ -13,6 +13,7 @@ const LoginFormContainer = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 0.5rem;
 `;
 
 const StyledForm = styled.form`
@@ -82,7 +83,7 @@ function LoginForm() {
 
   return (
     <LoginFormContainer>
-      <Logo size={350} text={true} />
+      <Logo size={100} text={true} />
       <StyledForm onSubmit={(e) => handleSubmit(e)} noValidate>
         {error && <ErrorText>{error}</ErrorText>}
           <FormRow label="Email" error={validationError.email?.msg}>

@@ -13,13 +13,14 @@ const StyledButton = styled.button`
   border-radius: 0.25rem;
 `;
 
-function DeleteButton({ task, fetchTasks, search }) {
+function DeleteButton({ task, fetchTasks, search, category }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const onCloseModal = () => setIsModalOpen(false);
   return (
     <>
       <StyledButton
-        onClick={() => {
+        onClick={(e) => {
+          e.stopPropagation();
           setIsModalOpen(true);
         }}
       >
@@ -32,6 +33,7 @@ function DeleteButton({ task, fetchTasks, search }) {
             taskId={task._id}
             fetchTasks={fetchTasks}
             search={search}
+            category={category}
           />
         </Modal>
       )}

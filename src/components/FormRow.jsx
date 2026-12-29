@@ -1,7 +1,11 @@
 import styled from "styled-components"
 
 const StyledFormRow = styled.div`
-    margin-bottom: 1rem;
+    margin-bottom: ${(props) => props.$direction === 'inline' ? '0' : '1rem'};
+    display: ${(props) => props.$direction === 'inline' ? 'flex' : ''};
+    align-items: center;
+    gap: 0.5rem;
+    flex: ${(props) => props.$direction === 'inline' ? '1' : 'unset'};
 `;
 
 const Label = styled.label`
@@ -13,9 +17,9 @@ const Error = styled.span`
     color: rgb(255, 83, 83);
 `;
 
-function FormRow({label, error, children}) {
+function FormRow({label, error, children, direction}) {
     return (
-        <StyledFormRow>
+        <StyledFormRow $direction={direction}>
             {label && <Label>{label}</Label>}
             {children}
             {error && <Error>{error}</Error>}

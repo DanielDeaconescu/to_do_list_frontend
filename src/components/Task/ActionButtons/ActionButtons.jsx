@@ -21,7 +21,7 @@ function ActionButtons({ task, setIsModalOpen, fetchTasks, search, category, onG
         category={category}
         onGetUrgentTasks={onGetUrgentTasks}
       />
-      <DeleteButton fetchTasks={fetchTasks} task={task} search={search} />
+      <DeleteButton fetchTasks={fetchTasks} task={task} search={search} category={category} />
       <MarkCompletedButton taskId={task._id} fetchTasks={fetchTasks} search={search} category={category} />
     </StyledActionButtons>
   );

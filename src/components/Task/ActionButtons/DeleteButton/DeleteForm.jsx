@@ -19,10 +19,12 @@ const CancelButton = styled.button`
   border-radius: 0.25rem;
 `;
 
-function DeleteForm({ onCloseModal, taskId, fetchTasks, search }) {
+function DeleteForm({ onCloseModal, taskId, fetchTasks, search, category }) {
   const API_URL = import.meta.env.VITE_APP_URL;
   
   const csrfToken = useCsrf();
+
+  console.log("category in DeleteForm: ", category);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -39,12 +41,13 @@ function DeleteForm({ onCloseModal, taskId, fetchTasks, search }) {
         const errorData = await result.json();
         throw new Error(errorData.message || "Something went wrong!");
       }
-      await fetchTasks(search);
+      await fetchTasks("", category);
       onCloseModal();
     } catch (err) {
       console.log(err);
     }
   }
+
   return (
     <StyledForm onSubmit={(e) => handleSubmit(e)}>
       <h4>Are you sure you want to delete the task?</h4>

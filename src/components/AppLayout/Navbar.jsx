@@ -57,7 +57,7 @@ function Navbar() {
     <StyledNavbar>
       <Container>
         <div>
-          <Logo size={50} />
+          <Logo size={50} withLink={true} />
         </div>
 
         <NavbarLinks>

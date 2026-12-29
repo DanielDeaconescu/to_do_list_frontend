@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState } from "react";
 import styled from "styled-components"
 import { useClickOutside } from "../../hooks/useClickOutside";
+import Spinner from "../Spinner/Spinner";
 
 const StyledAppInfo = styled.div`
     position: absolute;

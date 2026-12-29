@@ -5,6 +5,7 @@ import { useCsrf } from "../../contexts/CsrfContext";
 import FormRow from "../FormRow";
 import { useAuth } from "../../contexts/AuthContext";
 import Spinner from "../Spinner/Spinner";
+import { secondsToHours } from "../../helpers/secondsToHours";
 
 const StyledForm = styled.form`
   display: flex;
@@ -12,6 +13,20 @@ const StyledForm = styled.form`
   position: relative;
   z-index: 2;
   color: #fff;
+`;
+
+const CooldownTimer = styled.div`
+  display: flex;
+  justify-content: center;
+`;
+
+const CooldownContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledP = styled.p`
+  margin-bottom: 0;
 `;
 
 const StyledButton = styled.button`
@@ -40,14 +55,13 @@ function ResetPasswordForm() {
   const [cooldown, setCooldown] = useState(null);
   const API_URL = import.meta.env.VITE_APP_URL;
 
-  
-
   useEffect(() => {
       async function checkRemainingTime() {
         const result = await fetch(`${API_URL}/check-remaining-time`, {credentials: 'include'});
-        const data = await result.json(); 
-        console.log("data in checkRemainingTime: ", data);
-        setCooldown(data.remainingTime);
+        const data = await result.json();
+        if (data.remainingTime > 0) {
+          setCooldown(data.remainingTime);
+        }
       }
 
       checkRemainingTime();
@@ -85,7 +99,7 @@ function ResetPasswordForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
-        body: JSON.stringify({ _csrf: csrfToken }),
+        body: JSON.stringify({ _csrf: csrfToken, email: email }),
       });
 
       console.log(result);
@@ -112,12 +126,37 @@ function ResetPasswordForm() {
       </div>
   }
 
+  console.log("cooldown: ", cooldown);
+  console.log("auth in ResetPasswordForm: ", auth);
+
+  if (!auth.isAuthenticated) {
+    return <StyledForm onSubmit={(e) => handleSubmit(e)}>
+      {error && <div>{error}</div>} 
+      <input type="hidden" name="_csrf" value={csrfToken} />
+      <div>
+        {cooldown > 0 ? <CooldownContainer><StyledP>You can reset your password again in: </StyledP><CooldownTimer>{secondsToHours(cooldown)}</CooldownTimer></CooldownContainer> : ""}
+      </div>
+      {!cooldown && <FormRow label="Email" error={error}>
+          <input
+            type="email"
+            name="email"
+            className="form-control"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+      </FormRow>}
+      <StyledButton type="submit" disabled={cooldown > 0}>
+        Get reset link</StyledButton>
+    </StyledForm>
+  }
+
   return (
     <StyledForm onSubmit={(e) => handleSubmit(e)}>
       {error && <div>{error}</div>} 
       <input type="hidden" name="_csrf" value={csrfToken} />
       <div>
-        {cooldown > 0 ? cooldown : ""}
+        {cooldown > 0 ? <CooldownContainer><StyledP>You can reset your password again in: </StyledP><CooldownTimer>{secondsToHours(cooldown)}</CooldownTimer></CooldownContainer> : ""}
       </div>
       <StyledButton type="submit" disabled={cooldown > 0}>
         Get reset link</StyledButton>

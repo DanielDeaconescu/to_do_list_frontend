@@ -16,12 +16,12 @@ const StyledDashboard = styled.div`
     z-index: 9;
 `;
 
-function Dashboard({ fetchTasks, handleGetUrgentTasks, handleSearch, setSearch, category }) {
+function Dashboard({ fetchTasks, handleGetUrgentTasks, handleSearch, setSearch, category, search }) {
     return (
         <StyledDashboard>
             <AddNewTask fetchTasks={fetchTasks} category={category} />
             {/* TO DO: create a search bar */}
-            <Searchbar handleSearch={handleSearch} setSearch={setSearch} />
+            <Searchbar handleSearch={handleSearch} setSearch={setSearch} search={search} />
             <GetUrgentTasks handleGetUrgentTasks={handleGetUrgentTasks} />
         </StyledDashboard>
     )

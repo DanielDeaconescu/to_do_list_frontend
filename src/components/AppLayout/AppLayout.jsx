@@ -23,14 +23,14 @@ const StyledMain = styled.main`
 `;
 
 function AppLayout() {
-  const {auth} = useAuth();
+  const {auth, loading} = useAuth();
 
   return (
     <StyledAppLayout>
       <Navbar />
       <StyledMain>
         <Outlet />
-        {!auth.isAuthenticated && <Credentials />}
+        {!loading && !auth.isAuthenticated && <Credentials />}
       </StyledMain>
       <Footer />
     </StyledAppLayout>

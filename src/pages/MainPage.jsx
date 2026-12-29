@@ -19,7 +19,6 @@ const TasksContainer = styled.div`
 `;
 
 const WindowTasksContainer = styled.div`
-  display: flex;
   padding: 0 4rem;
 `;
 
@@ -45,7 +44,9 @@ function MainPage() {
         throw new Error(errorData.message || "Something went wrong!");
       }
       const data = await res.json();
+
       setTasks(data.tasks);
+      console.log("data.tasks in MainPage: ", data.tasks);
       setLoading(false);
 
     } catch (error) {
@@ -58,8 +59,10 @@ function MainPage() {
   }, [fetchTasks]);
 
   const handleCategoryChange = async (searchWord, category) => {
+    setSearch("");
     try {
       const results = await fetchTasks(searchWord, category);
+
 
       console.log(results);
 
@@ -118,7 +121,7 @@ function MainPage() {
     <StyledMainPage>
       <VerticalNavbar handleCategoryChange={handleCategoryChange} handleGetUrgentTasks={handleGetUrgentTasks} category={category} />
       <TasksContainer>
-          <Dashboard handleGetUrgentTasks={handleGetUrgentTasks} handleSearch={handleSearch} setSearch={setSearch} fetchTasks={fetchTasks} category={category} />
+          <Dashboard handleGetUrgentTasks={handleGetUrgentTasks} handleSearch={handleSearch} setSearch={setSearch} fetchTasks={fetchTasks} category={category} search={search} />
           <WindowTasksContainer>
               <WindowTasks tasks={tasks} loading={loading} error={error} fetchTasks={fetchTasks} search={search} category={category} onGetUrgentTasks={getUrgentTasks} />
           </WindowTasksContainer>

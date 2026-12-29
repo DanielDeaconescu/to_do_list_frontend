@@ -40,7 +40,8 @@ function EditButton({ task, fetchTasks, search, category, onGetUrgentTasks }) {
   return (
     <>
       <StyledButton
-        onClick={() => {
+        onClick={(e) => {
+          e.stopPropagation();
           getTask();
           setIsModalOpen(true);
         }}

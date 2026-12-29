@@ -25,11 +25,11 @@ const SubmitButton = styled.button`
     background: transparent;
 `;
 
-function Searchbar({ handleSearch, setSearch }) {
+function Searchbar({ handleSearch, setSearch, search }) {
     return (
         <StyledSearchbar>
             <StyledForm onSubmit={(e) => handleSearch(e)}>
-                <StyledInput type="text" className="form-control" onChange={(e) => setSearch(e.target.value)} name="search" />
+                <StyledInput type="text" className="form-control" value={search} onChange={(e) => setSearch(e.target.value)} name="search" />
                 <SubmitButton type="submit">
                     <FontAwesomeIcon icon={faSearch} />
                 </SubmitButton>

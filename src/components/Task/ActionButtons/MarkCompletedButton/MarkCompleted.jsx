@@ -42,8 +42,10 @@ function MarkCompletedButton({ taskId, fetchTasks, search, category }) {
   }
 
   return (
-    <form onSubmit={(e) => handleSubmit(e)}>
-      <StyledButton>
+    <form onSubmit={(e) => {
+      handleSubmit(e);
+      }}>
+      <StyledButton onClick={(e) => e.stopPropagation()}>
         <FontAwesomeIcon icon={faCircleCheck} />
       </StyledButton>
     </form>

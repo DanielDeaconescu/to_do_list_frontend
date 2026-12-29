@@ -35,10 +35,6 @@ const ExpendableContent = styled.div`
 
 const Inner = styled.div`
   overflow: hidden;
-
-  /* ${StyledTask}:hover & {
-    padding: 0.5rem 0.5rem 0.5rem 0;
-  } */
 `;
 
 const RevealedDetails = styled.div`
@@ -48,7 +44,8 @@ const RevealedDetails = styled.div`
   transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
 `;
 
-function Task({ task, fetchTasks, search, category, onGetUrgentTasks, onClickedTask, extended }) {
+function Task({ task, fetchTasks, search, category, onGetUrgentTasks, onClickedTask, extended, actionButtons }) {
+
   return (
     <StyledTask $completed={task.completed} $priority={task.priority} onClick={() => onClickedTask(task._id)}>
       <Title>{task?.name}</Title>
@@ -57,7 +54,7 @@ function Task({ task, fetchTasks, search, category, onGetUrgentTasks, onClickedT
             <RevealedDetails $extended={extended}>
               <TaskInfo task={task} />
               {/* Action buttons */}
-              <ActionButtons className="actionButtons" task={task} fetchTasks={fetchTasks} search={search} category={category} onGetUrgentTasks={onGetUrgentTasks} />
+              {actionButtons && <ActionButtons className="actionButtons" task={task} fetchTasks={fetchTasks} search={search} category={category} onGetUrgentTasks={onGetUrgentTasks} />}
             </RevealedDetails>
           </Inner>
       </ExpendableContent>

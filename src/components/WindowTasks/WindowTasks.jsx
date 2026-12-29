@@ -1,7 +1,6 @@
 import styled from "styled-components"
 import Task from "../Task/Task"
 import Spinner from "../Spinner/Spinner";
-import Pagination from "../Pagination/Pagination";
 import { useState } from "react";
 
 const StyledWindowTasks = styled.div`
@@ -23,15 +22,16 @@ function WindowTasks({ tasks, fetchTasks, loading, error, search, category, onGe
         setClickedTask((prevId) => prevId === id ? null : id);
     };
 
+    if (loading) return <SpinnerContainer><Spinner /></SpinnerContainer>
+    
     if (tasks?.length === 0) return <div>No results!</div>
 
-    if (loading) return <SpinnerContainer><Spinner /></SpinnerContainer>
 
     return (
         <>
         <StyledWindowTasks>
             {
-                tasks?.map((task, i) => <Task key={i} task={task} fetchTasks={fetchTasks} search={search} category={category} onGetUrgentTasks={onGetUrgentTasks} onClickedTask={handleClickedTask} extended={clickedTask === task._id} />)
+                tasks?.map((task, i) => <Task key={i} task={task} fetchTasks={fetchTasks} search={search} category={category} onGetUrgentTasks={onGetUrgentTasks} onClickedTask={handleClickedTask} extended={clickedTask === task._id} actionButtons={true} />)
             }
         </StyledWindowTasks>
         </>
