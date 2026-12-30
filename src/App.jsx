@@ -15,6 +15,7 @@ import PublicRoutes from "./components/PublicRoutes";
 // dark blue: rgb(20, 66, 114)
 // regular blue: rgb(32, 82, 149)
 // light blue: rgb(44, 116, 179)
+// comment: github test
 
 function App() {
   return (
