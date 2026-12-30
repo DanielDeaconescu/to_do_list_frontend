@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import ResetPasswordForm from "../components/ResetPassword/ResetPasswordForm";
+import ResetPasswordForm1 from "../components/ResetPassword/ResetPasswordForm1";
 
 const StyledResetPassword = styled.div`
   display: flex;
@@ -37,7 +37,7 @@ function ResetPassword() {
   return (
     <StyledResetPassword>
       <Message>We will send you an email with a link to reset your password.</Message>
-      <ResetPasswordForm />
+      <ResetPasswordForm1 />
     </StyledResetPassword>
   );
 }

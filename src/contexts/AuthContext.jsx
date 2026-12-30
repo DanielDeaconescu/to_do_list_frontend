@@ -24,6 +24,7 @@ export function AuthProvider({ children }) {
             throw new Error(errorData.message || "Something went wrong!");
         }
         const fetchedUser = await res.json();
+        console.log("fetchedUser in getUser: ", fetchedUser);
 
         setAuth({ isAuthenticated: true, user: fetchedUser.user });
         setLoading(false);
